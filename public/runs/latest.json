@@ -1,0 +1,1221 @@
+{
+  "at": "2026-12-08T00:23:51.772Z",
+  "skipBonuz": true,
+  "results": {
+    "nour": [
+      {
+        "step": "list_slots",
+        "ok": true,
+        "data": {
+          "id": "rooftop-night-quest-2200",
+          "name": "Night quest: rooftop treasure hunt",
+          "starts": "22:00 Dubai",
+          "rule": "18+",
+          "price": "2 CCD (testnet)"
+        }
+      },
+      {
+        "step": "request_entry",
+        "ok": true,
+        "data": {
+          "request_id": "abd16c28-5c49-4275-8bd2-5b23a24c36fc",
+          "checks": [
+            {
+              "name": "registry",
+              "ok": true,
+              "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+            },
+            {
+              "name": "badge",
+              "ok": true,
+              "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+              "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+            }
+          ],
+          "ask_your_human": "The human who owns agent #1988 (account 3RyeDu…wA9k) must prove they are 18 or older. Nothing else is shared.",
+          "verification_request": {
+            "type": "ConcordiumVerificationRequestV1",
+            "context": {
+              "type": "ConcordiumUnfilledContextInformationV1",
+              "given": [
+                {
+                  "label": "Nonce",
+                  "context": "c488da8ef48684d42724a95abca42d665146b3f87053cda10d6cab70f8c11a42"
+                },
+                {
+                  "label": "ConnectionID",
+                  "context": "bonuz-venue-062c7cd6-bd18-4a13-9993-79ce7e74b5f9"
+                },
+                {
+                  "label": "ResourceID",
+                  "context": "cis8004:agent:1988"
+                },
+                {
+                  "label": "ContextString",
+                  "context": "Rooftop 971: book an 18+ night quest"
+                }
+              ],
+              "requested": [
+                "BlockHash"
+              ]
+            },
+            "subjectClaims": [
+              {
+                "type": "identity",
+                "source": [
+                  "accountCredential"
+                ],
+                "statements": [
+                  {
+                    "type": "AttributeInRange",
+                    "attributeTag": "dob",
+                    "lower": "18000101",
+                    "upper": "20081209"
+                  }
+                ],
+                "issuers": [
+                  "did:ccd:testnet:idp:0"
+                ]
+              }
+            ],
+            "transactionRef": "c5d42d41c851d931f8f151dec55ce4311abba439778316654c8c975722f32b4a"
+          },
+          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/c5d42d41c851d931f8f151dec55ce4311abba439778316654c8c975722f32b4a"
+        }
+      },
+      {
+        "step": "human_proved",
+        "ok": true
+      },
+      {
+        "step": "present_proof",
+        "ok": true,
+        "data": {
+          "admitted": true,
+          "pass_valid_minutes": 10,
+          "pay_from": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+          "checks": [
+            {
+              "name": "registry",
+              "ok": true,
+              "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+            },
+            {
+              "name": "badge",
+              "ok": true,
+              "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+              "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+            },
+            {
+              "name": "adult",
+              "ok": true,
+              "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
+              "link": "https://ccdexplorer.io/testnet/transaction/e08dd006eb61fc15dfce7d41fe72bb7db7e81d58ac8a005d029a592c27d8a9f7"
+            },
+            {
+              "name": "bonuz",
+              "ok": true,
+              "detail": "SKIPPED (dev run with --skip-bonuz)"
+            }
+          ]
+        }
+      },
+      {
+        "step": "payment_requested",
+        "ok": true,
+        "data": {
+          "amount": "2000000",
+          "asset": "CCD",
+          "payTo": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+          "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1"
+        }
+      },
+      {
+        "step": "book_quest_slot",
+        "ok": true,
+        "data": {
+          "result": {
+            "booking": "R971-2F9EDD96",
+            "slot": {
+              "id": "rooftop-night-quest-2200",
+              "name": "Night quest: rooftop treasure hunt",
+              "starts": "22:00 Dubai",
+              "rule": "18+",
+              "price": "2 CCD (testnet)"
+            },
+            "agent": "#1988",
+            "status": "confirmed"
+          },
+          "paymentMade": true,
+          "payment": {
+            "success": true,
+            "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+            "transaction": "7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+            "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27"
+          }
+        }
+      }
+    ],
+    "kai": [
+      {
+        "step": "list_slots",
+        "ok": true,
+        "data": {
+          "id": "rooftop-night-quest-2200",
+          "name": "Night quest: rooftop treasure hunt",
+          "starts": "22:00 Dubai",
+          "rule": "18+",
+          "price": "2 CCD (testnet)"
+        }
+      },
+      {
+        "step": "request_entry",
+        "ok": true,
+        "data": {
+          "request_id": "dbb2c5a0-1f23-41ea-9a43-f80d67a127e1",
+          "checks": [
+            {
+              "name": "registry",
+              "ok": true,
+              "detail": "agent #1989 Active, owner 494Uxk…k2zq, pays from 3DVZbN…iLXG"
+            },
+            {
+              "name": "badge",
+              "ok": true,
+              "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+              "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9Xc3oDgcqg4ucnYsAH"
+            }
+          ],
+          "ask_your_human": "The human who owns agent #1989 (account 494Uxk…k2zq) must prove they are 18 or older. Nothing else is shared.",
+          "verification_request": {
+            "type": "ConcordiumVerificationRequestV1",
+            "context": {
+              "type": "ConcordiumUnfilledContextInformationV1",
+              "given": [
+                {
+                  "label": "Nonce",
+                  "context": "083d226d5d047cbb1aff2d321644ac63140d00e85597356f659b89188f047a43"
+                },
+                {
+                  "label": "ConnectionID",
+                  "context": "bonuz-venue-d9f09a21-e9b7-49e7-a94b-1b5756c8242c"
+                },
+                {
+                  "label": "ResourceID",
+                  "context": "cis8004:agent:1989"
+                },
+                {
+                  "label": "ContextString",
+                  "context": "Rooftop 971: book an 18+ night quest"
+                }
+              ],
+              "requested": [
+                "BlockHash"
+              ]
+            },
+            "subjectClaims": [
+              {
+                "type": "identity",
+                "source": [
+                  "accountCredential"
+                ],
+                "statements": [
+                  {
+                    "type": "AttributeInRange",
+                    "attributeTag": "dob",
+                    "lower": "18000101",
+                    "upper": "20081209"
+                  }
+                ],
+                "issuers": [
+                  "did:ccd:testnet:idp:0"
+                ]
+              }
+            ],
+            "transactionRef": "32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+          },
+          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+        }
+      },
+      {
+        "step": "human_proved",
+        "ok": true
+      },
+      {
+        "step": "present_proof",
+        "ok": false,
+        "data": {
+          "admitted": false,
+          "checks": [
+            {
+              "name": "registry",
+              "ok": true,
+              "detail": "agent #1989 Active, owner 494Uxk…k2zq, pays from 3DVZbN…iLXG"
+            },
+            {
+              "name": "badge",
+              "ok": true,
+              "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+              "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9Xc3oDgcqg4ucnYsAH"
+            },
+            {
+              "name": "adult",
+              "ok": false,
+              "detail": "18+ proof rejected: the credential was not valid (index 0)",
+              "link": "https://ccdexplorer.io/testnet/transaction/32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+            }
+          ]
+        }
+      }
+    ],
+    "nour-wrong-wallet": [
+      {
+        "step": "list_slots",
+        "ok": true,
+        "data": {
+          "id": "rooftop-night-quest-2200",
+          "name": "Night quest: rooftop treasure hunt",
+          "starts": "22:00 Dubai",
+          "rule": "18+",
+          "price": "2 CCD (testnet)"
+        }
+      },
+      {
+        "step": "request_entry",
+        "ok": true,
+        "data": {
+          "request_id": "59a385d4-1e71-496f-a5d2-e6571290c828",
+          "checks": [
+            {
+              "name": "registry",
+              "ok": true,
+              "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+            },
+            {
+              "name": "badge",
+              "ok": true,
+              "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+              "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+            }
+          ],
+          "ask_your_human": "The human who owns agent #1988 (account 3RyeDu…wA9k) must prove they are 18 or older. Nothing else is shared.",
+          "verification_request": {
+            "type": "ConcordiumVerificationRequestV1",
+            "context": {
+              "type": "ConcordiumUnfilledContextInformationV1",
+              "given": [
+                {
+                  "label": "Nonce",
+                  "context": "cf5ba7bc2c9daf7b6f6b8e6e675ee3248a5a6230f88a4c065a92f113a9adce4b"
+                },
+                {
+                  "label": "ConnectionID",
+                  "context": "bonuz-venue-22ffa253-6448-40d7-8ad6-7302c0b57d75"
+                },
+                {
+                  "label": "ResourceID",
+                  "context": "cis8004:agent:1988"
+                },
+                {
+                  "label": "ContextString",
+                  "context": "Rooftop 971: book an 18+ night quest"
+                }
+              ],
+              "requested": [
+                "BlockHash"
+              ]
+            },
+            "subjectClaims": [
+              {
+                "type": "identity",
+                "source": [
+                  "accountCredential"
+                ],
+                "statements": [
+                  {
+                    "type": "AttributeInRange",
+                    "attributeTag": "dob",
+                    "lower": "18000101",
+                    "upper": "20081209"
+                  }
+                ],
+                "issuers": [
+                  "did:ccd:testnet:idp:0"
+                ]
+              }
+            ],
+            "transactionRef": "33852cbfe67e82618baac4b748ddc9cb42827f2494be3e765893f93d1ea4f056"
+          },
+          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/33852cbfe67e82618baac4b748ddc9cb42827f2494be3e765893f93d1ea4f056"
+        }
+      },
+      {
+        "step": "human_proved",
+        "ok": true
+      },
+      {
+        "step": "present_proof",
+        "ok": true,
+        "data": {
+          "admitted": true,
+          "pass_valid_minutes": 10,
+          "pay_from": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+          "checks": [
+            {
+              "name": "registry",
+              "ok": true,
+              "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+            },
+            {
+              "name": "badge",
+              "ok": true,
+              "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+              "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+            },
+            {
+              "name": "adult",
+              "ok": true,
+              "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
+              "link": "https://ccdexplorer.io/testnet/transaction/2a8cf2a85db8f949f6446667f9ff58324b4e6c4242a9a4a3dd9af4b9c0ea045f"
+            },
+            {
+              "name": "bonuz",
+              "ok": true,
+              "detail": "SKIPPED (dev run with --skip-bonuz)"
+            }
+          ]
+        }
+      },
+      {
+        "step": "payment_requested",
+        "ok": true,
+        "data": {
+          "amount": "2000000",
+          "asset": "CCD",
+          "payTo": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+          "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1"
+        }
+      },
+      {
+        "step": "book_quest_slot",
+        "ok": false,
+        "data": {
+          "result": {
+            "x402Version": 2,
+            "error": "Execution blocked by hook",
+            "resource": {
+              "url": "mcp://tool/book_quest_slot",
+              "description": "One 18+ night-quest slot at Rooftop 971 (demo)",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+                "amount": "2000000",
+                "asset": "CCD",
+                "payTo": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+                "maxTimeoutSeconds": 300,
+                "extra": {
+                  "feePayer": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1"
+                }
+              }
+            ]
+          },
+          "paymentMade": true
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "at": "2026-12-08T00:22:43.806Z",
+      "type": "ready",
+      "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1",
+      "venue": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+      "sponsorLink": "https://ccdexplorer.io/testnet/account/3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1",
+      "venueLink": "https://ccdexplorer.io/testnet/account/3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm"
+    },
+    {
+      "at": "2026-12-08T00:22:43.806Z",
+      "caseId": "nour",
+      "type": "case_start",
+      "label": "Nour, a bonuz AI",
+      "human": "adult (born 1990)",
+      "tokenId": "1988",
+      "wallet": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3"
+    },
+    {
+      "at": "2026-12-08T00:22:47.336Z",
+      "caseId": "nour",
+      "type": "buyer_step",
+      "step": "list_slots",
+      "ok": true,
+      "data": {
+        "id": "rooftop-night-quest-2200",
+        "name": "Night quest: rooftop treasure hunt",
+        "starts": "22:00 Dubai",
+        "rule": "18+",
+        "price": "2 CCD (testnet)"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:22:47.337Z",
+      "caseId": "nour",
+      "type": "entry_requested",
+      "tokenId": "1988",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:22:48.445Z",
+      "caseId": "nour",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "registry",
+        "ok": true,
+        "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:22:48.779Z",
+      "caseId": "nour",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "badge",
+        "ok": true,
+        "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+        "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:22:55.612Z",
+      "caseId": "nour",
+      "type": "proof_requested",
+      "tokenId": "1988",
+      "tx": "c5d42d41c851d931f8f151dec55ce4311abba439778316654c8c975722f32b4a",
+      "link": "https://ccdexplorer.io/testnet/transaction/c5d42d41c851d931f8f151dec55ce4311abba439778316654c8c975722f32b4a",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:22:55.618Z",
+      "caseId": "nour",
+      "type": "buyer_step",
+      "step": "request_entry",
+      "ok": true,
+      "data": {
+        "request_id": "abd16c28-5c49-4275-8bd2-5b23a24c36fc",
+        "checks": [
+          {
+            "name": "registry",
+            "ok": true,
+            "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+          },
+          {
+            "name": "badge",
+            "ok": true,
+            "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+            "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+          }
+        ],
+        "ask_your_human": "The human who owns agent #1988 (account 3RyeDu…wA9k) must prove they are 18 or older. Nothing else is shared.",
+        "verification_request": {
+          "type": "ConcordiumVerificationRequestV1",
+          "context": {
+            "type": "ConcordiumUnfilledContextInformationV1",
+            "given": [
+              {
+                "label": "Nonce",
+                "context": "c488da8ef48684d42724a95abca42d665146b3f87053cda10d6cab70f8c11a42"
+              },
+              {
+                "label": "ConnectionID",
+                "context": "bonuz-venue-062c7cd6-bd18-4a13-9993-79ce7e74b5f9"
+              },
+              {
+                "label": "ResourceID",
+                "context": "cis8004:agent:1988"
+              },
+              {
+                "label": "ContextString",
+                "context": "Rooftop 971: book an 18+ night quest"
+              }
+            ],
+            "requested": [
+              "BlockHash"
+            ]
+          },
+          "subjectClaims": [
+            {
+              "type": "identity",
+              "source": [
+                "accountCredential"
+              ],
+              "statements": [
+                {
+                  "type": "AttributeInRange",
+                  "attributeTag": "dob",
+                  "lower": "18000101",
+                  "upper": "20081209"
+                }
+              ],
+              "issuers": [
+                "did:ccd:testnet:idp:0"
+              ]
+            }
+          ],
+          "transactionRef": "c5d42d41c851d931f8f151dec55ce4311abba439778316654c8c975722f32b4a"
+        },
+        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/c5d42d41c851d931f8f151dec55ce4311abba439778316654c8c975722f32b4a"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:22:56.538Z",
+      "caseId": "nour",
+      "type": "buyer_step",
+      "step": "human_proved",
+      "ok": true,
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:03.609Z",
+      "caseId": "nour",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "adult",
+        "ok": true,
+        "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
+        "link": "https://ccdexplorer.io/testnet/transaction/e08dd006eb61fc15dfce7d41fe72bb7db7e81d58ac8a005d029a592c27d8a9f7"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:03.609Z",
+      "caseId": "nour",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "bonuz",
+        "ok": true,
+        "detail": "SKIPPED (dev run with --skip-bonuz)"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:03.609Z",
+      "caseId": "nour",
+      "type": "admitted",
+      "tokenId": "1988",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:03.611Z",
+      "caseId": "nour",
+      "type": "buyer_step",
+      "step": "present_proof",
+      "ok": true,
+      "data": {
+        "admitted": true,
+        "pass_valid_minutes": 10,
+        "pay_from": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+        "checks": [
+          {
+            "name": "registry",
+            "ok": true,
+            "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+          },
+          {
+            "name": "badge",
+            "ok": true,
+            "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+            "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+          },
+          {
+            "name": "adult",
+            "ok": true,
+            "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
+            "link": "https://ccdexplorer.io/testnet/transaction/e08dd006eb61fc15dfce7d41fe72bb7db7e81d58ac8a005d029a592c27d8a9f7"
+          },
+          {
+            "name": "bonuz",
+            "ok": true,
+            "detail": "SKIPPED (dev run with --skip-bonuz)"
+          }
+        ]
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:03.620Z",
+      "caseId": "nour",
+      "type": "buyer_step",
+      "step": "payment_requested",
+      "ok": true,
+      "data": {
+        "amount": "2000000",
+        "asset": "CCD",
+        "payTo": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+        "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:04.653Z",
+      "caseId": "nour",
+      "type": "payer_check",
+      "tokenId": "1988",
+      "sender": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+      "expected": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+      "ok": true,
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:09.732Z",
+      "caseId": "nour",
+      "type": "facilitator_settled",
+      "txHash": "7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+      "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+      "amount": "2000000"
+    },
+    {
+      "at": "2026-12-08T00:23:09.734Z",
+      "caseId": "nour",
+      "type": "settled",
+      "tokenId": "1988",
+      "tx": "7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+      "link": "https://ccdexplorer.io/testnet/transaction/7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+      "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:09.736Z",
+      "caseId": "nour",
+      "type": "buyer_step",
+      "step": "book_quest_slot",
+      "ok": true,
+      "data": {
+        "result": {
+          "booking": "R971-2F9EDD96",
+          "slot": {
+            "id": "rooftop-night-quest-2200",
+            "name": "Night quest: rooftop treasure hunt",
+            "starts": "22:00 Dubai",
+            "rule": "18+",
+            "price": "2 CCD (testnet)"
+          },
+          "agent": "#1988",
+          "status": "confirmed"
+        },
+        "paymentMade": true,
+        "payment": {
+          "success": true,
+          "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+          "transaction": "7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+          "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27"
+        }
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:09.897Z",
+      "caseId": "nour",
+      "type": "tx_detail",
+      "hash": "7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+      "link": "https://ccdexplorer.io/testnet/transaction/7d4524ff5273a3547937bb89f1e27d77080991ffe6d1c66bb9803de2eb5569b4",
+      "status": "finalized",
+      "sender": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+      "senderFee": "0",
+      "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1",
+      "sponsorFee": "6838431",
+      "amount": "2000000",
+      "to": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm"
+    },
+    {
+      "at": "2026-12-08T00:23:09.897Z",
+      "caseId": "nour",
+      "type": "case_end",
+      "booked": true
+    },
+    {
+      "at": "2026-12-08T00:23:13.398Z",
+      "caseId": "kai",
+      "type": "case_start",
+      "label": "Kai",
+      "human": "16 years old (born 2011)",
+      "tokenId": "1989",
+      "wallet": "3DVZbNRrAF6RN1pQn27RnnwBtfUhGG1Q2N8uF92EKEnnVkiLXG"
+    },
+    {
+      "at": "2026-12-08T00:23:16.910Z",
+      "caseId": "kai",
+      "type": "buyer_step",
+      "step": "list_slots",
+      "ok": true,
+      "data": {
+        "id": "rooftop-night-quest-2200",
+        "name": "Night quest: rooftop treasure hunt",
+        "starts": "22:00 Dubai",
+        "rule": "18+",
+        "price": "2 CCD (testnet)"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:16.911Z",
+      "caseId": "kai",
+      "type": "entry_requested",
+      "tokenId": "1989",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:17.366Z",
+      "caseId": "kai",
+      "type": "check",
+      "tokenId": "1989",
+      "check": {
+        "name": "registry",
+        "ok": true,
+        "detail": "agent #1989 Active, owner 494Uxk…k2zq, pays from 3DVZbN…iLXG"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:17.825Z",
+      "caseId": "kai",
+      "type": "check",
+      "tokenId": "1989",
+      "check": {
+        "name": "badge",
+        "ok": true,
+        "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+        "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9Xc3oDgcqg4ucnYsAH"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:23.604Z",
+      "caseId": "kai",
+      "type": "proof_requested",
+      "tokenId": "1989",
+      "tx": "32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a",
+      "link": "https://ccdexplorer.io/testnet/transaction/32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:23.606Z",
+      "caseId": "kai",
+      "type": "buyer_step",
+      "step": "request_entry",
+      "ok": true,
+      "data": {
+        "request_id": "dbb2c5a0-1f23-41ea-9a43-f80d67a127e1",
+        "checks": [
+          {
+            "name": "registry",
+            "ok": true,
+            "detail": "agent #1989 Active, owner 494Uxk…k2zq, pays from 3DVZbN…iLXG"
+          },
+          {
+            "name": "badge",
+            "ok": true,
+            "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+            "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9Xc3oDgcqg4ucnYsAH"
+          }
+        ],
+        "ask_your_human": "The human who owns agent #1989 (account 494Uxk…k2zq) must prove they are 18 or older. Nothing else is shared.",
+        "verification_request": {
+          "type": "ConcordiumVerificationRequestV1",
+          "context": {
+            "type": "ConcordiumUnfilledContextInformationV1",
+            "given": [
+              {
+                "label": "Nonce",
+                "context": "083d226d5d047cbb1aff2d321644ac63140d00e85597356f659b89188f047a43"
+              },
+              {
+                "label": "ConnectionID",
+                "context": "bonuz-venue-d9f09a21-e9b7-49e7-a94b-1b5756c8242c"
+              },
+              {
+                "label": "ResourceID",
+                "context": "cis8004:agent:1989"
+              },
+              {
+                "label": "ContextString",
+                "context": "Rooftop 971: book an 18+ night quest"
+              }
+            ],
+            "requested": [
+              "BlockHash"
+            ]
+          },
+          "subjectClaims": [
+            {
+              "type": "identity",
+              "source": [
+                "accountCredential"
+              ],
+              "statements": [
+                {
+                  "type": "AttributeInRange",
+                  "attributeTag": "dob",
+                  "lower": "18000101",
+                  "upper": "20081209"
+                }
+              ],
+              "issuers": [
+                "did:ccd:testnet:idp:0"
+              ]
+            }
+          ],
+          "transactionRef": "32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+        },
+        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:24.527Z",
+      "caseId": "kai",
+      "type": "buyer_step",
+      "step": "human_proved",
+      "ok": true,
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:25.324Z",
+      "caseId": "kai",
+      "type": "check",
+      "tokenId": "1989",
+      "check": {
+        "name": "adult",
+        "ok": false,
+        "detail": "18+ proof rejected: the credential was not valid (index 0)",
+        "link": "https://ccdexplorer.io/testnet/transaction/32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:25.325Z",
+      "caseId": "kai",
+      "type": "buyer_step",
+      "step": "present_proof",
+      "ok": false,
+      "data": {
+        "admitted": false,
+        "checks": [
+          {
+            "name": "registry",
+            "ok": true,
+            "detail": "agent #1989 Active, owner 494Uxk…k2zq, pays from 3DVZbN…iLXG"
+          },
+          {
+            "name": "badge",
+            "ok": true,
+            "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+            "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9Xc3oDgcqg4ucnYsAH"
+          },
+          {
+            "name": "adult",
+            "ok": false,
+            "detail": "18+ proof rejected: the credential was not valid (index 0)",
+            "link": "https://ccdexplorer.io/testnet/transaction/32490cf9a329dae16d23deb2410bf438bc889cea753c7aa85891450030df031a"
+          }
+        ]
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:25.325Z",
+      "caseId": "kai",
+      "type": "case_end",
+      "booked": false
+    },
+    {
+      "at": "2026-12-08T00:23:28.827Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "case_start",
+      "label": "Nour, wrong wallet",
+      "human": "adult (born 1990)",
+      "tokenId": "1988",
+      "wallet": "3RyeDuTfhG4pzh8Zuj4sR6dZpzStLrDaRM5yBs5odrNQymwA9k"
+    },
+    {
+      "at": "2026-12-08T00:23:32.347Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "buyer_step",
+      "step": "list_slots",
+      "ok": true,
+      "data": {
+        "id": "rooftop-night-quest-2200",
+        "name": "Night quest: rooftop treasure hunt",
+        "starts": "22:00 Dubai",
+        "rule": "18+",
+        "price": "2 CCD (testnet)"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:32.348Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "entry_requested",
+      "tokenId": "1988",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:32.813Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "registry",
+        "ok": true,
+        "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:33.357Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "badge",
+        "ok": true,
+        "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+        "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:39.617Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "proof_requested",
+      "tokenId": "1988",
+      "tx": "33852cbfe67e82618baac4b748ddc9cb42827f2494be3e765893f93d1ea4f056",
+      "link": "https://ccdexplorer.io/testnet/transaction/33852cbfe67e82618baac4b748ddc9cb42827f2494be3e765893f93d1ea4f056",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:39.619Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "buyer_step",
+      "step": "request_entry",
+      "ok": true,
+      "data": {
+        "request_id": "59a385d4-1e71-496f-a5d2-e6571290c828",
+        "checks": [
+          {
+            "name": "registry",
+            "ok": true,
+            "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+          },
+          {
+            "name": "badge",
+            "ok": true,
+            "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+            "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+          }
+        ],
+        "ask_your_human": "The human who owns agent #1988 (account 3RyeDu…wA9k) must prove they are 18 or older. Nothing else is shared.",
+        "verification_request": {
+          "type": "ConcordiumVerificationRequestV1",
+          "context": {
+            "type": "ConcordiumUnfilledContextInformationV1",
+            "given": [
+              {
+                "label": "Nonce",
+                "context": "cf5ba7bc2c9daf7b6f6b8e6e675ee3248a5a6230f88a4c065a92f113a9adce4b"
+              },
+              {
+                "label": "ConnectionID",
+                "context": "bonuz-venue-22ffa253-6448-40d7-8ad6-7302c0b57d75"
+              },
+              {
+                "label": "ResourceID",
+                "context": "cis8004:agent:1988"
+              },
+              {
+                "label": "ContextString",
+                "context": "Rooftop 971: book an 18+ night quest"
+              }
+            ],
+            "requested": [
+              "BlockHash"
+            ]
+          },
+          "subjectClaims": [
+            {
+              "type": "identity",
+              "source": [
+                "accountCredential"
+              ],
+              "statements": [
+                {
+                  "type": "AttributeInRange",
+                  "attributeTag": "dob",
+                  "lower": "18000101",
+                  "upper": "20081209"
+                }
+              ],
+              "issuers": [
+                "did:ccd:testnet:idp:0"
+              ]
+            }
+          ],
+          "transactionRef": "33852cbfe67e82618baac4b748ddc9cb42827f2494be3e765893f93d1ea4f056"
+        },
+        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/33852cbfe67e82618baac4b748ddc9cb42827f2494be3e765893f93d1ea4f056"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:40.543Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "buyer_step",
+      "step": "human_proved",
+      "ok": true,
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:47.515Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "adult",
+        "ok": true,
+        "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
+        "link": "https://ccdexplorer.io/testnet/transaction/2a8cf2a85db8f949f6446667f9ff58324b4e6c4242a9a4a3dd9af4b9c0ea045f"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:47.515Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "check",
+      "tokenId": "1988",
+      "check": {
+        "name": "bonuz",
+        "ok": true,
+        "detail": "SKIPPED (dev run with --skip-bonuz)"
+      },
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:47.515Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "admitted",
+      "tokenId": "1988",
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:47.517Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "buyer_step",
+      "step": "present_proof",
+      "ok": true,
+      "data": {
+        "admitted": true,
+        "pass_valid_minutes": 10,
+        "pay_from": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+        "checks": [
+          {
+            "name": "registry",
+            "ok": true,
+            "detail": "agent #1988 Active, owner 3RyeDu…wA9k, pays from 4HWKPc…toB3"
+          },
+          {
+            "name": "badge",
+            "ok": true,
+            "detail": "Verified by Concordium badge valid (15 checks, card SHA-256 = on-chain hash)",
+            "link": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9XaxKHf7uqwfrnCaWf"
+          },
+          {
+            "name": "adult",
+            "ok": true,
+            "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
+            "link": "https://ccdexplorer.io/testnet/transaction/2a8cf2a85db8f949f6446667f9ff58324b4e6c4242a9a4a3dd9af4b9c0ea045f"
+          },
+          {
+            "name": "bonuz",
+            "ok": true,
+            "detail": "SKIPPED (dev run with --skip-bonuz)"
+          }
+        ]
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:47.525Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "buyer_step",
+      "step": "payment_requested",
+      "ok": true,
+      "data": {
+        "amount": "2000000",
+        "asset": "CCD",
+        "payTo": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+        "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1"
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:48.270Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "payer_check",
+      "tokenId": "1988",
+      "sender": "3RyeDuTfhG4pzh8Zuj4sR6dZpzStLrDaRM5yBs5odrNQymwA9k",
+      "expected": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+      "ok": false,
+      "source": "venue"
+    },
+    {
+      "at": "2026-12-08T00:23:48.270Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "buyer_step",
+      "step": "book_quest_slot",
+      "ok": false,
+      "data": {
+        "result": {
+          "x402Version": 2,
+          "error": "Execution blocked by hook",
+          "resource": {
+            "url": "mcp://tool/book_quest_slot",
+            "description": "One 18+ night-quest slot at Rooftop 971 (demo)",
+            "mimeType": "application/json"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+              "amount": "2000000",
+              "asset": "CCD",
+              "payTo": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+              "maxTimeoutSeconds": 300,
+              "extra": {
+                "feePayer": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1"
+              }
+            }
+          ]
+        },
+        "paymentMade": true
+      },
+      "source": "agent"
+    },
+    {
+      "at": "2026-12-08T00:23:48.271Z",
+      "caseId": "nour-wrong-wallet",
+      "type": "case_end",
+      "booked": false
+    }
+  ],
+  "sponsor": "https://ccdexplorer.io/testnet/account/3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1",
+  "venue": "https://ccdexplorer.io/testnet/account/3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm"
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bonuz x Concordium cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Urbanist:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --o: #FFA34E; --p: #CE09FF; --grad: linear-gradient(135deg, #FFA34E, #CE09FF); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #fff; font-family: Urbanist, Inter, system-ui, sans-serif; overflow: hidden; }
+  .card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    background:
+      radial-gradient(60% 55% at 18% 8%, rgba(206,9,255,.55), transparent 70%),
+      radial-gradient(60% 60% at 92% 95%, rgba(255,163,78,.5), transparent 70%),
+      radial-gradient(40% 35% at 50% 55%, rgba(206,9,255,.18), transparent 75%),
+      #0A0A0F; }
+  .card::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff8, transparent), radial-gradient(1.5px 1.5px at 78% 14%, #fff9, transparent),
+      radial-gradient(1px 1px at 64% 72%, #fff7, transparent), radial-gradient(1.5px 1.5px at 30% 84%, #fff6, transparent), radial-gradient(1px 1px at 88% 48%, #fff8, transparent); }
+  .f16x9 { width: 1920px; height: 1080px; padding: 70px 110px; }
+  .f9x16 { width: 1080px; height: 1920px; padding: 120px 80px; }
+  .f1x1 { width: 1080px; height: 1080px; padding: 70px 70px; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand img { display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+  .brand .x { font-family: Manrope, sans-serif; color: rgba(255,255,255,.7); }
+  .brand .ccd { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -1px; }
+  h1 { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -2.5px; line-height: 1.02; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+  .hl { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 24px rgba(206,9,255,.35)); }
+  .sub { color: rgba(255,255,255,.88); font-weight: 600; }
+  .flow { display: flex; align-items: center; justify-content: center; }
+  .node { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .orb { border-radius: 50%; display: grid; place-items: center; font-family: Manrope, sans-serif; font-weight: 800; color: #000; background: var(--grad);
+    box-shadow: 0 0 40px rgba(206,9,255,.7), 0 0 90px rgba(255,163,78,.45); }
+  .orb.h { background: #FFA34E; box-shadow: 0 0 50px rgba(255,163,78,.85); }
+  .orb.v { background: #fff; box-shadow: 0 0 50px rgba(255,255,255,.55); }
+  .node b { font-family: Manrope, sans-serif; font-weight: 700; }
+  .node span { color: rgba(255,255,255,.8); font-weight: 600; }
+  .link { flex: none; }
+  .pill { display: inline-flex; gap: 14px; align-items: center; border-radius: 999px; border: 2px solid rgba(255,163,78,.8); background: rgba(0,0,0,.35); font-weight: 700; }
+  .pill i { width: 14px; height: 14px; border-radius: 50%; background: var(--o); box-shadow: 0 0 14px var(--o); }
+  .rows { display: flex; flex-direction: column; text-align: left; }
+  .row { display: flex; gap: 22px; align-items: baseline; border-radius: 20px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.16); }
+  .row b { font-family: Manrope, sans-serif; color: var(--o); flex: none; }
+  .repo { font-family: "JetBrains Mono", monospace; color: #fff; background: rgba(0,0,0,.5); border: 2px solid rgba(206,9,255,.7); border-radius: 18px; }
+  .legal { color: rgba(255,255,255,.65); font-weight: 600; }
+
+  /* 16:9 */
+  .f16x9 .brand img { width: 230px; } .f16x9 .brand .x { font-size: 44px; } .f16x9 .brand .ccd { font-size: 54px; }
+  .f16x9 h1 { font-size: 104px; margin-top: 48px; max-width: 1600px; }
+  .f16x9 .sub { font-size: 38px; margin-top: 30px; }
+  .f16x9 .flow { margin-top: 56px; gap: 0; }
+  .f16x9 .orb { width: 120px; height: 120px; font-size: 40px; } .f16x9 .node b { font-size: 32px; } .f16x9 .node span { font-size: 24px; }
+  .f16x9 .link { width: 260px; height: 80px; margin-bottom: 70px; }
+  .f16x9 .pill { margin-top: 46px; font-size: 28px; padding: 14px 30px; }
+  /* 9:16 */
+  .f9x16 { justify-content: space-between; }
+  .f9x16 .brand img { width: 260px; } .f9x16 .brand .x { font-size: 46px; } .f9x16 .brand .ccd { font-size: 58px; }
+  .f9x16 h1 { font-size: 118px; }
+  .f9x16 .sub { font-size: 44px; margin-top: 36px; }
+  .f9x16 .flow { flex-direction: column; gap: 0; }
+  .f9x16 .orb { width: 150px; height: 150px; font-size: 50px; } .f9x16 .node b { font-size: 40px; } .f9x16 .node span { font-size: 30px; }
+  .f9x16 .link { width: 90px; height: 110px; }
+  .f9x16 .pill { font-size: 32px; padding: 18px 34px; }
+  /* 1:1 */
+  .f1x1 .brand img { width: 200px; } .f1x1 .brand .x { font-size: 36px; } .f1x1 .brand .ccd { font-size: 46px; }
+  .f1x1 h1 { font-size: 92px; margin-top: 40px; }
+  .f1x1 .sub { font-size: 32px; margin-top: 24px; }
+  .f1x1 .flow { margin-top: 44px; }
+  .f1x1 .orb { width: 100px; height: 100px; font-size: 34px; } .f1x1 .node b { font-size: 28px; } .f1x1 .node span { font-size: 21px; }
+  .f1x1 .link { width: 130px; height: 70px; margin-bottom: 64px; }
+  .f1x1 .pill { margin-top: 40px; font-size: 25px; padding: 12px 26px; }
+  /* end card */
+  .end h1 { font-size: 74px; white-space: nowrap; margin-top: 40px; }
+  .end .rows { gap: 18px; margin-top: 50px; width: 1500px; }
+  .end .row { font-size: 32px; padding: 22px 30px; } .end .row b { width: 330px; }
+  .end .repo { font-size: 36px; padding: 20px 34px; margin-top: 48px; }
+  .end .legal { font-size: 26px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const f = q.get("f") || "16x9";
+  const end = q.get("end") === "1";
+  const vertical = f === "9x16";
+  const link = (dir) => vertical
+    ? `<svg class="link" viewBox="0 0 90 110"><defs><linearGradient id="g${dir}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA34E"/><stop offset="1" stop-color="#CE09FF"/></linearGradient></defs><path d="M45 4 C 85 40, 5 70, 45 106" fill="none" stroke="url(#g${dir})" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #CE09FF)"/></svg>`
+    : `<svg class="link" viewBox="0 0 260 80" preserveAspectRatio="none"><defs><linearGradient id="g${dir}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFA34E"/><stop offset="1" stop-color="#CE09FF"/></linearGradient></defs><path d="M6 40 C 80 -10, 180 90, 254 40" fill="none" stroke="url(#g${dir})" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #CE09FF)"/></svg>`;
+  const brand = `<div class="brand"><img src="assets/bonuz-wordmark-official-white.svg" alt="bonuz"><span class="x">x</span><span class="ccd">Concordium</span></div>`;
+  const flow = `<div class="flow">
+      <div class="node"><div class="orb h">18+</div><b>Human</b><span>proves age, shares nothing</span></div>${link(1)}
+      <div class="node"><div class="orb">AI</div><b>bonuz AI</b><span>Agent Registry #1988</span></div>${link(2)}
+      <div class="node"><div class="orb v">CCD</div><b>Venue agent</b><span>paid with x402, fee sponsored</span></div></div>`;
+  const pill = `<div class="pill"><i></i>Concordium Trusted Agents Hackathon · live on testnet</div>`;
+  let html;
+  if (end) {
+    html = `<div class="card f16x9 end">${brand}
+      <h1>Every bonuz AI: <span class="hl">a verified human</span> behind it</h1>
+      <div class="rows">
+        <div class="row"><b>Agent Registry</b><span>CIS-8004 entry + ERC-8004 Agent Card, EVM wallet bound in CIS-8</span></div>
+        <div class="row"><b>18+ proof</b><span>Verify &amp; Access in zero knowledge, anchored on chain, nothing stored</span></div>
+        <div class="row"><b>x402 payment</b><span>2 CCD from the agent's own wallet, fee 0 for the agent, sponsored by bonuz</span></div>
+      </div>
+      <div class="repo">github.com/bonuz-market/bonuz-concordium-agents</div>
+      <div class="legal">Bonuz Inc. · open source, MIT · Concordium testnet</div></div>`;
+  } else if (vertical) {
+    html = `<div class="card f9x16">${brand}
+      <div><h1>A <span class="hl">verified human</span> behind every bonuz AI</h1><div class="sub">paying its own way, on Concordium</div></div>
+      ${flow}${pill}</div>`;
+  } else {
+    html = `<div class="card f${f}">${brand}
+      <h1>A <span class="hl">verified human</span> behind every bonuz AI</h1>
+      <div class="sub">Agent Registry · 18+ in zero knowledge · x402 with sponsored fees</div>
+      ${flow}${pill}</div>`;
+  }
+  document.body.innerHTML = html;
+</script>
+</body>
+</html>

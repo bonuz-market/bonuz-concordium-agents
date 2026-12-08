@@ -120,8 +120,22 @@ export async function fetchPinnedCard(uri: string, expectedSha256: string | null
   if (!expectedSha256) throw new Error("no metadata_hash on chain to check the card against");
   const res = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`card fetch HTTP ${res.status}`);
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  if (bytes.length > MAX_CARD_BYTES) throw new Error("card too large");
+  if (Number(res.headers.get("content-length") ?? 0) > MAX_CARD_BYTES) throw new Error("card too large");
+  // Stream with a running cap so a huge or endless body is cut off early.
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  const reader = res.body!.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > MAX_CARD_BYTES) {
+      await reader.cancel();
+      throw new Error("card too large");
+    }
+    chunks.push(value);
+  }
+  const bytes = Buffer.concat(chunks);
   const hash = createHash("sha256").update(bytes).digest("hex");
   if (hash !== expectedSha256.toLowerCase()) throw new Error("card bytes do not match the on-chain hash");
   return JSON.parse(new TextDecoder().decode(bytes));

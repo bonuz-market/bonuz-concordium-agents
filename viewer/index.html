@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bonuz x Concordium: trusted agents, live on testnet</title>
+<meta name="viewport" content="width=1920">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Urbanist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cosmos"></div>
+<header>
+  <div class="brand">
+    <img class="wordmark" src="assets/bonuz-wordmark-official-white.svg" alt="bonuz">
+    <span class="x">x</span>
+    <span class="ccd">Concordium</span>
+  </div>
+  <h1>A verified human behind every <span class="hl">bonuz AI</span>, paying its own way</h1>
+  <div class="live"><span class="dot"></span><span id="status">Concordium testnet</span><span class="clock" id="clock">0:00</span></div>
+</header>
+
+<main>
+  <aside class="venue">
+    <div class="kicker">Venue agent</div>
+    <h2>Rooftop 971 Quest Desk</h2>
+    <div class="meta">Agent #1990 in the Concordium Agent Registry, an MCP server</div>
+    <div class="offer">
+      <div class="offer-name">18+ night quest</div>
+      <div class="offer-price">2 <small>CCD</small></div>
+    </div>
+    <div class="kicker">It only sells to an agent that</div>
+    <ol class="rules">
+      <li><b>is Active</b> in the Agent Registry (CIS-8004)</li>
+      <li><b>has a valid</b> Verified by Concordium badge</li>
+      <li><b>belongs to an adult:</b> the owner proves 18+ in zero knowledge</li>
+      <li><b>is a real bonuz AI:</b> birth certificate, wallet bound in CIS-8</li>
+      <li><b>pays with x402</b> from its own registered wallet</li>
+    </ol>
+    <div class="sponsor">
+      <div class="kicker">bonuz x402 facilitator</div>
+      <div>Sponsors the network fee. The agent pays the price, never gas.</div>
+      <code id="sponsor-addr"></code>
+    </div>
+  </aside>
+
+  <section class="cases" id="cases"></section>
+</main>
+
+<footer>
+  <div class="kicker">On chain, as it happens</div>
+  <div class="ticker" id="ticker"></div>
+</footer>
+
+<template id="case-tpl">
+  <article class="case waiting">
+    <div class="case-head">
+      <div class="avatar"></div>
+      <div>
+        <div class="name"></div>
+        <div class="human"></div>
+      </div>
+    </div>
+    <div class="agent-meta"></div>
+    <ul class="steps">
+      <li data-step="registry"><i></i><div><b>Agent Registry</b><span>waiting</span></div></li>
+      <li data-step="badge"><i></i><div><b>Verified by Concordium badge</b><span>waiting</span></div></li>
+      <li data-step="adult"><i></i><div><b>Human is 18+ (zero knowledge)</b><span>waiting</span></div></li>
+      <li data-step="bonuz"><i></i><div><b>bonuz birth certificate</b><span>waiting</span></div></li>
+      <li data-step="payer"><i></i><div><b>x402 payment, 2 CCD</b><span>waiting</span></div></li>
+      <li data-step="settled"><i></i><div><b>Settled, fee sponsored</b><span>waiting</span></div></li>
+    </ul>
+    <div class="receipt"></div>
+    <div class="stamp"></div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

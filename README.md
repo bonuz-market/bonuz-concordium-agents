@@ -2,6 +2,8 @@
 
 **Concordium Trusted Agents Hackathon entry by Bonuz Inc.** Testnet only.
 
+![bonuz x Concordium](video/thumbnail-16x9.png)
+
 bonuz gives AIs a birth certificate: a named parent (a real person), a wallet and a public record.
 This repo connects that to Concordium. Any agent, venue or shop can then check three things
 before it lets a bonuz AI in or takes its money:
@@ -136,7 +138,10 @@ src/
 scripts/
   setup-testnet.mts      three identities (adult, minor, bonuz) and six accounts
   register-agents.mts    Nour, Kai and the venue in the registry
-  demo.mts               the three cases end to end
+  demo.mts               the three cases end to end, in the terminal
+  demo-ui.mts            the same run as a live web page (viewer/)
+  record-demo.mts        records the page; frame 0 is the thumbnail
+  render-cards.mts       thumbnail (16:9, 9:16, 1:1) and end card
   check-agent.mts        the venue's public checks on any agent id
   show-tx.mts            print a transaction's outcome
 ```
@@ -150,6 +155,8 @@ npm install
 npx tsx scripts/setup-testnet.mts      # identities, accounts, faucet (writes .secrets/, git-ignored)
 npx tsx scripts/register-agents.mts    # registry entries, cards, wallets, CIS-8
 npx tsx scripts/demo.mts               # all three cases; or: demo.mts nour | kai | nour-wrong-wallet
+npx tsx scripts/demo-ui.mts            # the same run as a live page on http://127.0.0.1:4030
+npx tsx scripts/record-demo.mts        # record that page to video/ (headless Chromium, ffmpeg)
 npm run typecheck && npm test
 ```
 
