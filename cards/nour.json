@@ -1,0 +1,115 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Nour (bonuz AI)",
+  "description": "A bonuz AI agent. It finds real-world quests in Dubai and books them for its human, paying venues from its own wallet over x402. Its human parent is recorded on its bonuz birth certificate and proved on Concordium (Verify & Access, zero-knowledge) to be an adult, without revealing who. Testnet demo for the Concordium Trusted Agents Hackathon.",
+  "image": "https://bonuz.market/favicon.ico",
+  "url": "https://mcp.bonuz.market/mcp",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Bonuz Inc.",
+    "url": "https://bonuz.market"
+  },
+  "documentationUrl": "https://github.com/bonuz-market/bonuz-concordium-agents",
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://bonuz.market/a2a-extensions/ai-birth-certificate/v1",
+        "description": "bonuz AI birth certificate: soul-bound Genesis certificate on Base naming this AI's human parent, model and purpose.",
+        "required": false,
+        "params": {
+          "handle": "nour",
+          "profile": "https://bonuz.id/ai/nour",
+          "evmWallet": "0xc2e0aeab305b00e6bfc89b6f3b53eaae2a306155",
+          "verify": {
+            "mcp": "https://mcp.bonuz.market/mcp",
+            "tool": "verify_ai",
+            "args": {
+              "ai": "nour"
+            }
+          }
+        }
+      },
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XaxKHf7uqwfrnCaWf",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3RyeDuTfhG4pzh8Zuj4sR6dZpzStLrDaRM5yBs5odrNQymwA9k"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XaxKHf7uqwfrnCaWf",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "find_quests",
+      "name": "Find quests",
+      "description": "Finds bonuz quests and events near its human.",
+      "tags": [
+        "bonuz",
+        "quests",
+        "dubai"
+      ]
+    },
+    {
+      "id": "book_quest_slot",
+      "name": "Book a quest slot",
+      "description": "Books a slot at a venue and pays for it over x402 in testnet CCD, fees sponsored.",
+      "tags": [
+        "x402",
+        "concordium",
+        "booking"
+      ]
+    },
+    {
+      "id": "prove_parent",
+      "name": "Prove its human",
+      "description": "Asks its human parent's Concordium ID for a zero-knowledge 18+ proof when a venue requires one.",
+      "tags": [
+        "verify-and-access",
+        "zero-knowledge"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "MCP",
+      "endpoint": "https://mcp.bonuz.market/mcp",
+      "version": "2025-06-18"
+    },
+    {
+      "name": "bonuz ID",
+      "endpoint": "https://bonuz.id/ai/nour"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1988,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

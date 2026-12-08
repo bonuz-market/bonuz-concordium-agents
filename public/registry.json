@@ -1,0 +1,34 @@
+{
+  "nour": {
+    "tokenId": "1988",
+    "tokenAddress": "JyP9XaxKHf7uqwfrnCaWf",
+    "owner": "3RyeDuTfhG4pzh8Zuj4sR6dZpzStLrDaRM5yBs5odrNQymwA9k",
+    "agentWallet": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
+    "evmAddress": "0xc2e0aeab305b00e6bfc89b6f3b53eaae2a306155",
+    "cardSha256": "67a167e4746d5aea1fcfb480817aacc92ec88d881e1a5df6764d00a44c8eb975",
+    "txs": {
+      "register": "https://ccdexplorer.io/testnet/transaction/cffd386e4c49b815fa0a983eb5418010eb6cd10bba8e8ae50de3ecdd1563c7db"
+    }
+  },
+  "kai": {
+    "tokenId": "1989",
+    "tokenAddress": "JyP9Xc3oDgcqg4ucnYsAH",
+    "owner": "494UxkoKAGAdcgQtHR4zKshfSnnRvNf7uG3NS4VANLvXC7k2zq",
+    "agentWallet": "3DVZbNRrAF6RN1pQn27RnnwBtfUhGG1Q2N8uF92EKEnnVkiLXG",
+    "evmAddress": "0x1eb2307f94fc21d31ee43862509c10f52ca39999",
+    "cardSha256": "281d67d625feccd5945c06f1d04aaf118af811b0fdeba33e18ee8836eaac9f8a",
+    "txs": {
+      "register": "https://ccdexplorer.io/testnet/transaction/0c1ea1888263a6ebd07aa0e8fe04a48a19b5f30bc663cccdeae26981e85230df"
+    }
+  },
+  "desk": {
+    "tokenId": "1990",
+    "tokenAddress": "JyP9Xd9H9i7mWC9Q1ycbB",
+    "owner": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+    "agentWallet": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+    "cardSha256": "1fa7f8edb8d92b386a8d62e45a083fccb56dd01d747a8052d6cf8ce71ddb1aec",
+    "txs": {
+      "register": "https://ccdexplorer.io/testnet/transaction/3eed840f25661ba2f3f43a76204b97677eeddfc3757e18450833d933b187758d"
+    }
+  }
+}

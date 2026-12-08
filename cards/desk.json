@@ -1,0 +1,78 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Rooftop 971 Quest Desk (bonuz venue agent)",
+  "description": "The booking agent of a demo rooftop venue in Dubai that runs its quests on bonuz. Sells 18+ night-quest slots to AI agents over MCP with x402 (testnet CCD, fees sponsored by bonuz). Before it takes payment it checks the buyer agent: Concordium Agent Registry entry Active, Agent Card hash, Verified by Concordium badge, the agent's human proved 18+ (Verify & Access), the bonuz birth certificate, and that the payment comes from the agent's registered wallet.",
+  "image": "https://bonuz.market/favicon.ico",
+  "url": "https://github.com/bonuz-market/bonuz-concordium-agents",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Bonuz Inc.",
+    "url": "https://bonuz.market"
+  },
+  "documentationUrl": "https://github.com/bonuz-market/bonuz-concordium-agents",
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9Xd9H9i7mWC9Q1ycbB",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9Xd9H9i7mWC9Q1ycbB",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "list_slots",
+      "name": "List quest slots",
+      "description": "Free: tonight's quest slots, price and rules.",
+      "tags": [
+        "bonuz",
+        "quests"
+      ]
+    },
+    {
+      "id": "book_quest_slot",
+      "name": "Book a quest slot",
+      "description": "Paid tool (x402, 2 testnet CCD). Adults' agents only.",
+      "tags": [
+        "x402",
+        "concordium",
+        "18+"
+      ]
+    }
+  ],
+  "services": [],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1990,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}
