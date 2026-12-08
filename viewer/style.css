@@ -57,7 +57,7 @@ main { height: 760px; display: flex; gap: 28px; padding: 28px 48px 0; }
 .case.done { opacity: 1; }
 .case.done.ok { border-color: rgba(255,163,78,.7); }
 .case.done.no { border-color: rgba(206,9,255,.55); }
-.case-head { display: flex; gap: 14px; align-items: center; padding-right: 150px; }
+.case-head { display: flex; gap: 14px; align-items: center; }
 .avatar { width: 54px; height: 54px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px; background: var(--grad); }
 .name { font-size: 25px; font-weight: 700; line-height: 1.1; }
 .human { font-size: 16px; color: var(--w75); margin-top: 4px; }
@@ -82,13 +82,13 @@ main { height: 760px; display: flex; gap: 28px; padding: 28px 48px 0; }
 .receipt { display: none; border-radius: 14px; padding: 12px 14px; background: rgba(255,163,78,.08); border: 1px solid rgba(255,163,78,.4); font-size: 15px; line-height: 1.45; color: var(--w75); }
 .receipt b { color: #fff; }
 .receipt.show { display: block; }
-.stamp { position: absolute; right: 20px; top: 22px; font-size: 18px; font-weight: 700; padding: 6px 14px; border-radius: 999px; display: none; }
+.stamp { margin-top: auto; font-size: 24px; font-weight: 700; padding: 12px; border-radius: 14px; text-align: center; letter-spacing: 1px; display: none; animation: fadein .6s ease-out; }
 .case.done .stamp { display: block; }
 .case.done.ok .stamp { background: var(--orange); color: #000; }
 .case.done.no .stamp { background: var(--pink); color: #fff; }
 
 footer { height: 172px; padding: 18px 48px 0; }
-.ticker { display: flex; flex-direction: column; gap: 6px; height: 118px; overflow: hidden; justify-content: flex-end; }
+.ticker { display: flex; flex-direction: column; gap: 6px; height: 118px; overflow: hidden; justify-content: flex-start; }
 .tx { display: flex; gap: 18px; align-items: baseline; font-size: 16px; color: var(--w75); animation: fadein .6s ease-out; }
 .tx .what { width: 330px; color: #fff; font-weight: 600; }
 .tx .who { width: 120px; color: var(--w55); }

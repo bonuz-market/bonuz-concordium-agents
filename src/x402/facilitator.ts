@@ -41,6 +41,8 @@ export interface FacilitatorEvents {
   onSettled?: (info: { txHash: string; payer?: string; amount: string }) => void;
 }
 
+const MAX_BODY = 64 * 1024;
+
 const json = (v: unknown) =>
   JSON.stringify(v, (_k, x) => (typeof x === "bigint" ? x.toString() : x));
 
@@ -56,8 +58,18 @@ export function startFacilitator(sponsor: Keyed, port: number, events: Facilitat
       if (req.method === "GET" && req.url === "/supported") return send(200, facilitator.getSupported());
       if (req.method === "POST" && (req.url === "/verify" || req.url === "/settle")) {
         let raw = "";
-        for await (const chunk of req) raw += chunk;
-        const { paymentPayload, paymentRequirements } = JSON.parse(raw);
+        for await (const chunk of req) {
+          raw += chunk;
+          if (raw.length > MAX_BODY) return send(413, { error: "body too large" });
+        }
+        let body: { paymentPayload?: any; paymentRequirements?: any } | null;
+        try {
+          body = JSON.parse(raw);
+        } catch {
+          return send(400, { error: "invalid JSON" });
+        }
+        const { paymentPayload, paymentRequirements } = body ?? {};
+        if (!paymentPayload || !paymentRequirements) return send(400, { error: "paymentPayload and paymentRequirements are required" });
         if (req.url === "/verify") return send(200, await facilitator.verify(paymentPayload, paymentRequirements));
         const settled = await facilitator.settle(paymentPayload, paymentRequirements);
         if (settled.success) {

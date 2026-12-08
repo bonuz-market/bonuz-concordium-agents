@@ -4,6 +4,7 @@
  * Binds to 127.0.0.1 only.
  */
 import { createServer, type Server, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
 import { readFile } from "node:fs/promises";
 import { join, normalize } from "node:path";
 import { runDemo, type DemoEvent } from "./run.js";
@@ -19,8 +20,8 @@ export function startUi(opts: { port: number; skipBonuz?: boolean; pauseMs?: num
     sent.push(e);
     for (const c of clients) c.write(`data: ${JSON.stringify(e, (_k, v) => (typeof v === "bigint" ? v.toString() : v))}\n\n`);
   };
-  const self = `127.0.0.1:${opts.port}`;
   const server = createServer(async (req, res) => {
+    const self = `127.0.0.1:${(server.address() as AddressInfo).port}`;
     // Local tool: refuse other hosts (DNS rebinding) and cross-site posts.
     if (req.headers.host !== self || (req.headers.origin && req.headers.origin !== `http://${self}`)) {
       res.writeHead(403).end();

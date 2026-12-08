@@ -166,6 +166,20 @@ The bonuz check calls `verify_ai` on the live bonuz MCP server (`mcp.bonuz.marke
 real bonuz AI whose certificate wallet is the EVM key bound in CIS-8. `--skip-bonuz` turns that
 one check off for a dev run and says so in the output.
 
+## What the venue refuses (tested)
+
+`npm test` covers the checks a venue relies on, with the network mocked
+([`test/security.test.ts`](test/security.test.ts)). Each test below fails if its check is loosened:
+
+- an Agent Card whose bytes no longer hash to the on-chain `metadata_hash`, an `http` card, a
+  redirect, or a card over 64 KB (cut off while streaming)
+- a look-alike bonuz extension URI
+- no bonuz certificate, a paused AI, a revoked or not-valid certificate, or a certificate held by
+  another wallet
+- a CIS-8 key owned by someone else, a revoked key, or an unknown key
+- local servers: a foreign `Host` or `Origin` (DNS rebinding, cross-site posts), bad JSON,
+  missing fields, or an oversized body
+
 ## What is a stand-in on testnet
 
 - **The human's phone.** In production the human scans the request with the Concordium ID app.
