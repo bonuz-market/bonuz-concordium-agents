@@ -1,74 +1,44 @@
 /**
- * The whole flow, end to end, on Concordium testnet:
+ * The whole flow, end to end, on Concordium testnet, in the terminal:
  *   bonuz facilitator (fee sponsor) + venue MCP server, then three buyers:
  *     1. Nour  - adult human, bonuz birth certificate     -> booked and paid
  *     2. Kai   - 16-year-old human                         -> refused, nothing paid
  *     3. Nour paying from a wallet that is not its own     -> aborted before settlement
  *   npx tsx scripts/demo.mts            (all three)
  *   npx tsx scripts/demo.mts nour       (one case)
- * Writes public/runs/latest.json with every check and CCDExplorer link.
+ *   --skip-bonuz                        dev only: skip the bonuz certificate check
+ * Writes public/runs/latest[-case].json with every check and CCDExplorer link.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { startFacilitator } from "../src/x402/facilitator.js";
-import { startVenue } from "../src/venue/server.js";
-import { runBuyer, type BuyerStep } from "../src/agent/buyer.js";
-import { accountUrl } from "../src/config.js";
-import { closeRegistry } from "../src/registry/registry-mcp.js";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { runDemo, type DemoEvent } from "../src/demo/run.js";
 
-const T = JSON.parse(readFileSync(".secrets/testnet.json", "utf8"));
-const R = JSON.parse(readFileSync(".secrets/registry.json", "utf8"));
 const only = process.argv.slice(2).find((a) => !a.startsWith("--"));
 const skipBonuz = process.argv.includes("--skip-bonuz");
-const events: unknown[] = [];
 const say = (s: string) => console.log(s);
 
-const fac = await startFacilitator(T.bonuz.accounts.sponsor, 4022, {
-  onSettled: (e) => events.push({ type: "facilitator_settled", ...e }),
-});
-const venue = await startVenue({
-  venue: T.bonuz.accounts.venue,
-  facilitatorUrl: "http://127.0.0.1:4022",
-  port: 4021,
-  skipBonuz,
-  onEvent: (e) => {
-    events.push({ at: new Date().toISOString(), ...e });
-    if (e.type === "check") {
+function print(e: DemoEvent) {
+  const d = e.data as any;
+  switch (e.type) {
+    case "ready": return say(`bonuz facilitator (sponsor ${e.sponsor}) and venue up\n`);
+    case "case_start": return say(`== ${e.label} (human ${e.human}): agent #${e.tokenId}, pays from ${e.wallet}`);
+    case "check": {
       const c = e.check as { name: string; ok: boolean; detail: string; link?: string };
-      say(`   venue ${c.ok ? "PASS" : "FAIL"} ${c.name.padEnd(8)} ${c.detail}${c.link ? `\n                     ${c.link}` : ""}`);
-    } else if (e.type === "proof_requested") say(`   venue asks the human for an 18+ proof (anchored ${e.link})`);
-    else if (e.type === "payer_check") say(`   venue ${e.ok ? "PASS" : "FAIL"} payer    sender ${e.sender} ${e.ok ? "is" : "is NOT"} the agent's wallet`);
-    else if (e.type === "settled") say(`   venue PAID              ${e.link}`);
-  },
-});
-say(`bonuz facilitator (sponsor ${T.bonuz.accounts.sponsor.address}) and venue up at ${venue.url}\n`);
-
-const cases = [
-  { id: "nour", label: "Nour (bonuz AI, adult human)", tokenId: R.nour.tokenId, wallet: T.adult.accounts.agentWallet, human: T.adult },
-  { id: "kai", label: "Kai (human is 16)", tokenId: R.kai.tokenId, wallet: T.minor.accounts.agentWallet, human: T.minor },
-  { id: "nour-wrong-wallet", label: "Nour paying from a wallet that is not its registered one", tokenId: R.nour.tokenId, wallet: T.adult.accounts.owner, human: T.adult },
-].filter((c) => !only || c.id === only);
-
-const results: Record<string, BuyerStep[]> = {};
-for (const c of cases) {
-  say(`== ${c.label}: agent #${c.tokenId}, pays from ${c.wallet.address}`);
-  results[c.id] = await runBuyer({
-    name: c.id,
-    tokenId: c.tokenId,
-    wallet: c.wallet,
-    parent: { seedPhrase: c.human.seedPhrase, identityIndex: 0, credNumber: 0, idObject: c.human.identity },
-    venueUrl: venue.url,
-    onStep: (s) => {
-      if (s.step === "payment_requested") say(`   agent  402: pay ${(s.data as any).amount} microCCD to ${(s.data as any).payTo}, fee sponsor ${(s.data as any).sponsor} -> ${s.ok ? "signing" : "declined"}`);
-      if (s.step === "human_proved") say(`   human  ${s.ok ? "built the zero-knowledge 18+ presentation" : `could not prove: ${s.data}`}`);
-      if (s.step === "book_quest_slot") say(`   agent  ${s.ok ? `BOOKED ${(s.data as any).result.booking}` : `not booked: ${JSON.stringify((s.data as any).result).slice(0, 200)}`}`);
-    },
-  });
-  const last = results[c.id].at(-1)!;
-  say(`   => ${last.step === "book_quest_slot" && last.ok ? "BOOKED AND PAID" : "REFUSED"}\n`);
+      return say(`   venue ${c.ok ? "PASS" : "FAIL"} ${c.name.padEnd(8)} ${c.detail}${c.link ? `\n                     ${c.link}` : ""}`);
+    }
+    case "proof_requested": return say(`   venue asks the human for an 18+ proof (anchored ${e.link})`);
+    case "payer_check": return say(`   venue ${e.ok ? "PASS" : "FAIL"} payer    sender ${e.sender} ${e.ok ? "is" : "is NOT"} the agent's wallet`);
+    case "settled": return say(`   venue PAID              ${e.link}`);
+    case "tx_detail": return say(`   chain  ${e.amount} microCCD ${e.sender} -> ${e.to}; sender fee ${e.senderFee}, sponsor ${e.sponsor} fee ${e.sponsorFee}`);
+    case "case_end": return say(`   => ${e.booked ? "BOOKED AND PAID" : "REFUSED"}\n`);
+    case "buyer_step":
+      if (e.step === "payment_requested") return say(`   agent  402: pay ${d.amount} microCCD to ${d.payTo}, fee sponsor ${d.sponsor} -> ${e.ok ? "signing" : "declined"}`);
+      if (e.step === "human_proved") return say(`   human  ${e.ok ? "built the zero-knowledge 18+ presentation" : `could not prove: ${d}`}`);
+      if (e.step === "book_quest_slot") return say(`   agent  ${e.ok ? `BOOKED ${d.result.booking}` : `not booked: ${JSON.stringify(d.result).slice(0, 160)}`}`);
+  }
 }
 
+const run = await runDemo({ only, skipBonuz, onEvent: print });
 mkdirSync("public/runs", { recursive: true });
-const run = { at: new Date().toISOString(), network: "concordium testnet", sponsor: accountUrl(T.bonuz.accounts.sponsor.address), venue: accountUrl(T.bonuz.accounts.venue.address), results, events };
-writeFileSync(`public/runs/latest${only ? `-${only}` : ""}.json`, `${JSON.stringify(run, (_k, v) => (typeof v === "bigint" ? v.toString() : v), 2)}\n`);
-venue.server.close(); fac.close(); await closeRegistry();
+const out = { at: new Date().toISOString(), network: "concordium testnet", skipBonuz, ...run };
+writeFileSync(`public/runs/latest${only ? `-${only}` : ""}.json`, `${JSON.stringify(out, (_k, v) => (typeof v === "bigint" ? v.toString() : v), 2)}\n`);
 process.exit(0);

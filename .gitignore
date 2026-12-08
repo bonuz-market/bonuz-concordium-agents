@@ -2,3 +2,6 @@
 node_modules/
 *.log
 .DS_Store
+video/frames/
+video/frames.txt
+video/*.mp4
