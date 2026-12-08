@@ -220,25 +220,42 @@ export async function startVenue(opts: VenueOptions): Promise<{ server: Server; 
     return mcp;
   }
 
+  const MAX_BODY = 256 * 1024;
   const server = createServer(async (req, res) => {
     if (req.url !== "/mcp") {
       res.writeHead(404).end();
       return;
     }
-    const mcp = buildMcp();
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-    res.on("close", () => {
-      transport.close();
-      mcp.close();
-    });
-    await mcp.connect(transport);
-    let body: unknown;
-    if (req.method === "POST") {
-      let raw = "";
-      for await (const chunk of req) raw += chunk;
-      body = raw ? JSON.parse(raw) : undefined;
+    try {
+      let body: unknown;
+      if (req.method === "POST") {
+        let raw = "";
+        for await (const chunk of req) {
+          raw += chunk;
+          if (raw.length > MAX_BODY) {
+            res.writeHead(413).end();
+            return;
+          }
+        }
+        try {
+          body = raw ? JSON.parse(raw) : undefined;
+        } catch {
+          res.writeHead(400, { "content-type": "application/json" }).end(JSON.stringify({ error: "invalid JSON" }));
+          return;
+        }
+      }
+      const mcp = buildMcp();
+      const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+      res.on("close", () => {
+        transport.close();
+        mcp.close();
+      });
+      await mcp.connect(transport);
+      await transport.handleRequest(req, res, body);
+    } catch (e) {
+      if (!res.headersSent) res.writeHead(500, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: (e as Error).message }));
     }
-    await transport.handleRequest(req, res, body);
   });
   await new Promise<void>((resolve) => server.listen(opts.port, "127.0.0.1", resolve));
   return { server, url: `http://127.0.0.1:${opts.port}/mcp` };

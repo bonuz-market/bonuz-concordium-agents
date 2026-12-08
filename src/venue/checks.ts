@@ -15,6 +15,7 @@
  *   payer        at payment time: the x402 sender is the agent's agentWallet
  */
 
+import { createHash } from "node:crypto";
 import { keccak256 } from "viem";
 import { registry } from "../registry/registry-mcp.js";
 
@@ -97,6 +98,7 @@ export async function bonuzVerifyAi(ai: string): Promise<VerifyAi> {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "verify_ai", arguments: { ai } } }),
+    signal: AbortSignal.timeout(10_000),
   });
   const text = await r.text();
   const line = text.split("\n").find((l) => l.trim().startsWith("{") || l.startsWith("data: {")) ?? "";
@@ -104,27 +106,53 @@ export async function bonuzVerifyAi(ai: string): Promise<VerifyAi> {
   return JSON.parse(msg.result.content[0].text) as VerifyAi;
 }
 
+const BONUZ_EXT = "https://bonuz.market/a2a-extensions/ai-birth-certificate/v1";
+const MAX_CARD_BYTES = 64 * 1024;
+
+/**
+ * Fetch an Agent Card the way a careful verifier should: https only, no
+ * redirects, a timeout and a size cap, and the bytes must hash to the
+ * metadata_hash the owner put on chain. Anything else fails closed.
+ */
+export async function fetchPinnedCard(uri: string, expectedSha256: string | null): Promise<any> {
+  const url = new URL(uri);
+  if (url.protocol !== "https:") throw new Error("agent_uri is not https");
+  if (!expectedSha256) throw new Error("no metadata_hash on chain to check the card against");
+  const res = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10_000) });
+  if (!res.ok) throw new Error(`card fetch HTTP ${res.status}`);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes.length > MAX_CARD_BYTES) throw new Error("card too large");
+  const hash = createHash("sha256").update(bytes).digest("hex");
+  if (hash !== expectedSha256.toLowerCase()) throw new Error("card bytes do not match the on-chain hash");
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 export async function checkBonuz(agent: AgentRecord): Promise<Check> {
-  const card = agent.agent_uri ? ((await (await fetch(agent.agent_uri)).json()) as any) : null;
-  const ext = card?.capabilities?.extensions?.find((e: any) =>
-    String(e.uri).includes("bonuz.market/a2a-extensions/ai-birth-certificate"),
-  );
-  if (!ext) return { name: "bonuz", ok: false, detail: "the Agent Card names no bonuz birth certificate" };
-  const handle = String(ext.params.handle);
+  let card: any;
+  try {
+    card = agent.agent_uri ? await fetchPinnedCard(agent.agent_uri, agent.metadata_hash_hex) : null;
+  } catch (e) {
+    return { name: "bonuz", ok: false, detail: `Agent Card not trusted: ${(e as Error).message}` };
+  }
+  const exts: any[] = Array.isArray(card?.capabilities?.extensions) ? card.capabilities.extensions : [];
+  const ext = exts.find((e) => e?.uri === BONUZ_EXT);
+  if (!ext || typeof ext.params?.handle !== "string") {
+    return { name: "bonuz", ok: false, detail: "the Agent Card names no bonuz birth certificate" };
+  }
+  const handle: string = ext.params.handle;
   const v = await bonuzVerifyAi(handle);
   if (!v.verified) return { name: "bonuz", ok: false, detail: `bonuz: @${handle} has no valid birth certificate (${v.note ?? "not found"})` };
   if (v.paused) return { name: "bonuz", ok: false, detail: `bonuz: @${handle} is paused by its creator or bonuz` };
   // The certificate's AI wallet must be the EVM key bound to this agent's owner in CIS-8.
   const certWallet = v.certificate?.certificate?.holder?.wallet?.toLowerCase();
-  const key = agent.external_reference?.key;
+  const key = agent.external_reference?.kind === "Cis8" ? agent.external_reference.key : undefined;
   if (!key) return { name: "bonuz", ok: false, detail: "the agent has no CIS-8 external reference to its EVM wallet" };
-  const bound = await registry<{ owner?: string; account?: string; status?: string } | null>("owner_of_key", {
+  const bound = await registry<{ owner?: unknown; status?: unknown } | null>("owner_of_key", {
     external_key: { namespace: key.namespace, key_type: key.key_type, public_key_hex: key.public_key_hex },
   });
-  const boundOwner = bound ? (bound.owner ?? bound.account ?? JSON.stringify(bound)) : null;
   const refAddress = evmAddressOf(key.public_key_hex);
-  if (!boundOwner || !String(boundOwner).includes(agent.owner_account)) {
-    return { name: "bonuz", ok: false, detail: `CIS-8 binding of ${refAddress} does not point to the agent's owner` };
+  if (!bound || bound.owner !== agent.owner_account || bound.status !== "Active") {
+    return { name: "bonuz", ok: false, detail: `CIS-8 binding of ${refAddress} is not an Active key of the agent's owner` };
   }
   if (certWallet !== refAddress) {
     return { name: "bonuz", ok: false, detail: `the birth certificate is held by ${certWallet}, not the agent's bound wallet ${refAddress}` };
