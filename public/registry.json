@@ -5,15 +5,15 @@
     "owner": "3RyeDuTfhG4pzh8Zuj4sR6dZpzStLrDaRM5yBs5odrNQymwA9k",
     "agentWallet": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
     "evmAddress": "0xc2e0aeab305b00e6bfc89b6f3b53eaae2a306155",
-    "agentUri": "https://raw.githubusercontent.com/bonuz-market/bonuz-concordium-agents/9abd7aedaf922a604b3ae7c0a959373b21497c33/cards/nour.json",
-    "cardSha256": "67a167e4746d5aea1fcfb480817aacc92ec88d881e1a5df6764d00a44c8eb975",
+    "agentUri": "https://raw.githubusercontent.com/bonuz-market/bonuz-concordium-agents/1adc8e44b18482e5523f601649ea9455a5f6e366/cards/nour.json",
+    "cardSha256": "0d84f1913957c6cf8a455a9497bcfdf49327390cf32fb67ed64599da064c2ae7",
     "txs": {
       "register": "https://ccdexplorer.io/testnet/transaction/cffd386e4c49b815fa0a983eb5418010eb6cd10bba8e8ae50de3ecdd1563c7db",
-      "setAgentURI": "https://ccdexplorer.io/testnet/transaction/4012a2ffcf5228562499266f0c9743eae44ee357f62102513f8b5697ff96215e",
+      "setAgentURI": "https://ccdexplorer.io/testnet/transaction/f3adea2675037d4ca5bc5e0472b0b33eea43f270cf1cecd5b69896feeecf61d9",
       "setAgentWallet": "https://ccdexplorer.io/testnet/transaction/bea9b981f970386edb78e391cd438fb9f5df36e4a46e878e38b064e221d31dd7",
       "cis8Register": "https://ccdexplorer.io/testnet/transaction/97a776faa23c491e74a079ab9a091aeb98b5cea27af7889a0d5b8ad5177535be",
       "setExternalReference": "https://ccdexplorer.io/testnet/transaction/a7be072a6a7e1f82a328c65e485ea0ebf8b6da248185f65c81a3588b30d69189",
-      "metadataBonuzId": "https://ccdexplorer.io/testnet/transaction/e09c5f2d115b0f358bc68fc2aed99f11eeb12110a82beb6d4a493bb452eb2716"
+      "metadataBonuzId": "https://ccdexplorer.io/testnet/transaction/f6b9812d3daf6f8c6183a3870c96da9ef89379c0a96c49d02755b6d4dee6075d"
     }
   },
   "kai": {
