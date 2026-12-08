@@ -20,6 +20,9 @@ import {
 } from "@concordium/web-sdk";
 import { grpcClient } from "./config.js";
 
+/** What Transaction.updateContract / transfer / registerData return (the SDK does not export the name). */
+export type InitialTx = ReturnType<typeof Transaction.updateContract>;
+
 export interface Keyed {
   address: string;
   signingKey: string;
@@ -32,14 +35,14 @@ export interface Sent {
 
 /** Sign (and sponsor), send, wait for finalization; throw if the chain rejected it. */
 export async function sendTx(
-  tx: Transaction.Initial,
+  tx: InitialTx | ReturnType<typeof Transaction.transfer> | ReturnType<typeof Transaction.registerData>,
   sender: Keyed,
   sponsor?: Keyed,
 ): Promise<Sent> {
   const grpc = grpcClient();
   const senderAddr = AccountAddress.fromBase58(sender.address);
   const { nonce } = await grpc.getNextAccountNonce(senderAddr);
-  const configured = tx.addMetadata({
+  const configured = (tx as InitialTx).addMetadata({
     sender: senderAddr,
     nonce,
     expiry: TransactionExpiry.futureMinutes(5),
@@ -49,7 +52,7 @@ export async function sendTx(
     const built = configured.addSponsor(AccountAddress.fromBase58(sponsor.address)).build();
     const senderSigned = await Transaction.sign(built, buildBasicAccountSigner(sender.signingKey));
     signable = await Transaction.sponsor(
-      senderSigned as Transaction.SignableV1,
+      senderSigned as Parameters<typeof Transaction.sponsor>[0],
       buildBasicAccountSigner(sponsor.signingKey),
     );
   } else {
@@ -71,7 +74,7 @@ export function contractUpdate(p: {
   receiveName: string;
   parameterHex: string;
   energy: number;
-}): Transaction.Initial {
+}): InitialTx {
   return Transaction.updateContract(
     {
       amount: CcdAmount.zero(),
