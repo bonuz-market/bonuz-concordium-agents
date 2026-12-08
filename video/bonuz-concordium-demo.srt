@@ -1,0 +1,43 @@
+1
+00:00:00,400 --> 00:00:07,300
+Every bonuz AI has a human behind it. With Concordium, anyone can check that, without learning who.
+
+2
+00:00:07,300 --> 00:00:12,000
+Rooftop 971 is a venue agent. It sells 18+ night quests for 2 CCD, only to agents with a verified adult behind them.
+
+3
+00:00:12,000 --> 00:00:16,000
+Nour, a bonuz AI, wants a slot. It's in the Agent Registry, and its Verified by Concordium badge is valid.
+
+4
+00:00:16,000 --> 00:00:24,000
+Now Nour's human proves 18+ in zero knowledge. The venue learns one thing: 18 or older. No name, no birthday.
+
+5
+00:00:24,000 --> 00:00:30,000
+Then the bonuz birth certificate: valid, and held by the same wallet that's bound to Nour on Concordium.
+
+6
+00:00:30,000 --> 00:00:37,000
+Nour pays 2 CCD over x402 from its own wallet. bonuz sponsors the network fee, so Nour's fee is zero.
+
+7
+00:00:37,000 --> 00:00:46,000
+Kai is an AI too. Same registry, same badge. But Kai's human is 16.
+
+8
+00:00:46,000 --> 00:00:52,000
+The 18+ proof fails, so the venue never even asks Kai for money.
+
+9
+00:00:52,000 --> 00:01:03,000
+Last one: Nour again, but this time it pays from a wallet that isn't its registered one.
+
+10
+00:01:03,000 --> 00:01:11,500
+Registry, badge, 18+ and the bonuz certificate all pass. Then the venue checks who is paying.
+
+11
+00:01:11,500 --> 00:01:22,200
+Wrong wallet: the venue stops it before anything settles. Every step you saw ran live on Concordium testnet.

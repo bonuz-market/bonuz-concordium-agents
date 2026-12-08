@@ -37,7 +37,7 @@ export const AGENTS: Record<AgentKey, AgentSpec> = {
   nour: {
     key: "nour",
     name: "Nour (bonuz AI)",
-    bonuzHandle: process.env.BONUZ_AI_HANDLE ?? "nour",
+    bonuzHandle: process.env.BONUZ_AI_HANDLE ?? "nour-ccd",
     description:
       "A bonuz AI agent. It finds real-world quests in Dubai and books them for its human, paying venues from its own wallet over x402. " +
       "Its human parent is recorded on its bonuz birth certificate and proved on Concordium (Verify & Access, zero-knowledge) to be an adult, without revealing who. " +

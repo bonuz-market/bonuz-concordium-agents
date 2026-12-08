@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-08T00:33:23.777Z",
-  "skipBonuz": true,
+  "at": "2026-12-08T17:08:43.096Z",
+  "skipBonuz": false,
   "results": {
     "nour": [
       {
@@ -18,7 +18,7 @@
         "step": "request_entry",
         "ok": true,
         "data": {
-          "request_id": "ebfc9e3a-4b65-4ad4-8272-5f2d3b33f5a7",
+          "request_id": "aa18012f-5e9b-4d6e-8e1b-59e48bc1fbe6",
           "checks": [
             {
               "name": "registry",
@@ -40,11 +40,11 @@
               "given": [
                 {
                   "label": "Nonce",
-                  "context": "49df0a6b660638770f0551f00c7687c54066be4f93f484dce3418afccb3cc59e"
+                  "context": "5340dd56f1cefe13c366f341749ad5ae4c1f68cfd2439111f1abd7b70de38349"
                 },
                 {
                   "label": "ConnectionID",
-                  "context": "bonuz-venue-c16e83b8-9732-4060-a83e-ac8ed10f429d"
+                  "context": "bonuz-venue-8ecb88a6-22cd-412c-8a54-6d949243dd5d"
                 },
                 {
                   "label": "ResourceID",
@@ -78,9 +78,9 @@
                 ]
               }
             ],
-            "transactionRef": "fdbdc007e2206b4794e4acbdd64e8ba4831ef9379859a8931b72b30e7066867e"
+            "transactionRef": "63fc234cdaeb7a7be25a6877c082a116c0b850981438810082261b2be189929d"
           },
-          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/fdbdc007e2206b4794e4acbdd64e8ba4831ef9379859a8931b72b30e7066867e"
+          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/63fc234cdaeb7a7be25a6877c082a116c0b850981438810082261b2be189929d"
         }
       },
       {
@@ -110,12 +110,13 @@
               "name": "adult",
               "ok": true,
               "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
-              "link": "https://ccdexplorer.io/testnet/transaction/db85ad5b19d0a6263119ad69fc3c50ffbe863c94da16af3257985dcecda93ece"
+              "link": "https://ccdexplorer.io/testnet/transaction/cb884e8ba1efb84c2189b8abce62fdc8b1836b2e5bca113c6725309f7baa8b51"
             },
             {
               "name": "bonuz",
               "ok": true,
-              "detail": "SKIPPED (dev run with --skip-bonuz)"
+              "detail": "bonuz birth certificate 7W4CSYFQSH valid: @nour-ccd, parent @bonuzmarket, model Claude Opus 5.5; its wallet 0xc2e0…6155 is bound to the owner in CIS-8",
+              "link": "https://app.bonuz.market/verify/7W4CSYFQSH"
             }
           ]
         }
@@ -135,7 +136,7 @@
         "ok": true,
         "data": {
           "result": {
-            "booking": "R971-5B64F5ED",
+            "booking": "R971-0BC2CEF3",
             "slot": {
               "id": "rooftop-night-quest-2200",
               "name": "Night quest: rooftop treasure hunt",
@@ -150,7 +151,7 @@
           "payment": {
             "success": true,
             "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
-            "transaction": "65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
+            "transaction": "43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
             "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27"
           }
         }
@@ -172,7 +173,7 @@
         "step": "request_entry",
         "ok": true,
         "data": {
-          "request_id": "70b7641c-677c-4e0b-b7d0-efbeb4218cf4",
+          "request_id": "b79303c2-5b17-4603-abf5-a82f34da20d7",
           "checks": [
             {
               "name": "registry",
@@ -194,11 +195,11 @@
               "given": [
                 {
                   "label": "Nonce",
-                  "context": "0defe0476a734801f05c8cf76226d1e262bec88ae5e822f33ef95ded5c7a4168"
+                  "context": "6897244e826964b08e16cb16f810080717fbbd4e3a583bcc7c3bfbcd518e12ac"
                 },
                 {
                   "label": "ConnectionID",
-                  "context": "bonuz-venue-9651de29-acc4-42fb-981c-6b072fcef129"
+                  "context": "bonuz-venue-4c0be34a-72a3-4ec0-b772-963322f53730"
                 },
                 {
                   "label": "ResourceID",
@@ -232,9 +233,9 @@
                 ]
               }
             ],
-            "transactionRef": "cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+            "transactionRef": "e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
           },
-          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
         }
       },
       {
@@ -262,7 +263,7 @@
               "name": "adult",
               "ok": false,
               "detail": "18+ proof rejected: the credential was not valid (index 0)",
-              "link": "https://ccdexplorer.io/testnet/transaction/cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+              "link": "https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
             }
           ]
         }
@@ -284,7 +285,7 @@
         "step": "request_entry",
         "ok": true,
         "data": {
-          "request_id": "277b5896-bc1a-473f-a0c6-f21702902151",
+          "request_id": "4d351889-f99d-4137-8cb4-d97cf4c67e35",
           "checks": [
             {
               "name": "registry",
@@ -306,11 +307,11 @@
               "given": [
                 {
                   "label": "Nonce",
-                  "context": "77076f491e1c81c871ff2293c8a562f3dc36cd719f420423a385e9238b7e81d2"
+                  "context": "02a908424f58e928840c75207a5da17b23faeb17eb64f86bca0171ea3c2904c8"
                 },
                 {
                   "label": "ConnectionID",
-                  "context": "bonuz-venue-a557cca0-4e03-4a04-af8f-3ecd99a95096"
+                  "context": "bonuz-venue-7d54f80b-54ea-490f-a588-69137ae52e31"
                 },
                 {
                   "label": "ResourceID",
@@ -344,9 +345,9 @@
                 ]
               }
             ],
-            "transactionRef": "cd1275703c5b130cc109b9b95871a724d037414a3d9305906db7feea99f93edc"
+            "transactionRef": "c0f6788fb06d76cae50d4522f8acceb6717ef15967281fd4330acc448b2a664b"
           },
-          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/cd1275703c5b130cc109b9b95871a724d037414a3d9305906db7feea99f93edc"
+          "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/c0f6788fb06d76cae50d4522f8acceb6717ef15967281fd4330acc448b2a664b"
         }
       },
       {
@@ -376,12 +377,13 @@
               "name": "adult",
               "ok": true,
               "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
-              "link": "https://ccdexplorer.io/testnet/transaction/be2066aae12801b2780d4c991472fc431c8fc5898a2e549e86bce24aa6d76cf0"
+              "link": "https://ccdexplorer.io/testnet/transaction/ac3f4a4bdd8c99b19407c442ab6964c2ae7123856f5ed5016b53db1961813ba9"
             },
             {
               "name": "bonuz",
               "ok": true,
-              "detail": "SKIPPED (dev run with --skip-bonuz)"
+              "detail": "bonuz birth certificate 7W4CSYFQSH valid: @nour-ccd, parent @bonuzmarket, model Claude Opus 5.5; its wallet 0xc2e0…6155 is bound to the owner in CIS-8",
+              "link": "https://app.bonuz.market/verify/7W4CSYFQSH"
             }
           ]
         }
@@ -429,7 +431,7 @@
   },
   "events": [
     {
-      "at": "2026-12-08T00:32:17.234Z",
+      "at": "2026-12-08T17:07:32.078Z",
       "type": "ready",
       "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1",
       "venue": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm",
@@ -437,7 +439,7 @@
       "venueLink": "https://ccdexplorer.io/testnet/account/3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm"
     },
     {
-      "at": "2026-12-08T00:32:17.235Z",
+      "at": "2026-12-08T17:07:32.078Z",
       "caseId": "nour",
       "type": "case_start",
       "label": "Nour, a bonuz AI",
@@ -446,7 +448,7 @@
       "wallet": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3"
     },
     {
-      "at": "2026-12-08T00:32:20.759Z",
+      "at": "2026-12-08T17:07:35.618Z",
       "caseId": "nour",
       "type": "buyer_step",
       "step": "list_slots",
@@ -461,14 +463,14 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:20.760Z",
+      "at": "2026-12-08T17:07:35.620Z",
       "caseId": "nour",
       "type": "entry_requested",
       "tokenId": "1988",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:21.828Z",
+      "at": "2026-12-08T17:07:36.692Z",
       "caseId": "nour",
       "type": "check",
       "tokenId": "1988",
@@ -480,7 +482,7 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:21.998Z",
+      "at": "2026-12-08T17:07:36.867Z",
       "caseId": "nour",
       "type": "check",
       "tokenId": "1988",
@@ -493,22 +495,22 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:27.591Z",
+      "at": "2026-12-08T17:07:43.506Z",
       "caseId": "nour",
       "type": "proof_requested",
       "tokenId": "1988",
-      "tx": "fdbdc007e2206b4794e4acbdd64e8ba4831ef9379859a8931b72b30e7066867e",
-      "link": "https://ccdexplorer.io/testnet/transaction/fdbdc007e2206b4794e4acbdd64e8ba4831ef9379859a8931b72b30e7066867e",
+      "tx": "63fc234cdaeb7a7be25a6877c082a116c0b850981438810082261b2be189929d",
+      "link": "https://ccdexplorer.io/testnet/transaction/63fc234cdaeb7a7be25a6877c082a116c0b850981438810082261b2be189929d",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:27.598Z",
+      "at": "2026-12-08T17:07:43.513Z",
       "caseId": "nour",
       "type": "buyer_step",
       "step": "request_entry",
       "ok": true,
       "data": {
-        "request_id": "ebfc9e3a-4b65-4ad4-8272-5f2d3b33f5a7",
+        "request_id": "aa18012f-5e9b-4d6e-8e1b-59e48bc1fbe6",
         "checks": [
           {
             "name": "registry",
@@ -530,11 +532,11 @@
             "given": [
               {
                 "label": "Nonce",
-                "context": "49df0a6b660638770f0551f00c7687c54066be4f93f484dce3418afccb3cc59e"
+                "context": "5340dd56f1cefe13c366f341749ad5ae4c1f68cfd2439111f1abd7b70de38349"
               },
               {
                 "label": "ConnectionID",
-                "context": "bonuz-venue-c16e83b8-9732-4060-a83e-ac8ed10f429d"
+                "context": "bonuz-venue-8ecb88a6-22cd-412c-8a54-6d949243dd5d"
               },
               {
                 "label": "ResourceID",
@@ -568,14 +570,14 @@
               ]
             }
           ],
-          "transactionRef": "fdbdc007e2206b4794e4acbdd64e8ba4831ef9379859a8931b72b30e7066867e"
+          "transactionRef": "63fc234cdaeb7a7be25a6877c082a116c0b850981438810082261b2be189929d"
         },
-        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/fdbdc007e2206b4794e4acbdd64e8ba4831ef9379859a8931b72b30e7066867e"
+        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/63fc234cdaeb7a7be25a6877c082a116c0b850981438810082261b2be189929d"
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:28.523Z",
+      "at": "2026-12-08T17:07:44.475Z",
       "caseId": "nour",
       "type": "buyer_step",
       "step": "human_proved",
@@ -583,7 +585,7 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:35.596Z",
+      "at": "2026-12-08T17:07:51.517Z",
       "caseId": "nour",
       "type": "check",
       "tokenId": "1988",
@@ -591,31 +593,32 @@
         "name": "adult",
         "ok": true,
         "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
-        "link": "https://ccdexplorer.io/testnet/transaction/db85ad5b19d0a6263119ad69fc3c50ffbe863c94da16af3257985dcecda93ece"
+        "link": "https://ccdexplorer.io/testnet/transaction/cb884e8ba1efb84c2189b8abce62fdc8b1836b2e5bca113c6725309f7baa8b51"
       },
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:35.596Z",
+      "at": "2026-12-08T17:07:53.280Z",
       "caseId": "nour",
       "type": "check",
       "tokenId": "1988",
       "check": {
         "name": "bonuz",
         "ok": true,
-        "detail": "SKIPPED (dev run with --skip-bonuz)"
+        "detail": "bonuz birth certificate 7W4CSYFQSH valid: @nour-ccd, parent @bonuzmarket, model Claude Opus 5.5; its wallet 0xc2e0…6155 is bound to the owner in CIS-8",
+        "link": "https://app.bonuz.market/verify/7W4CSYFQSH"
       },
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:35.596Z",
+      "at": "2026-12-08T17:07:53.280Z",
       "caseId": "nour",
       "type": "admitted",
       "tokenId": "1988",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:35.599Z",
+      "at": "2026-12-08T17:07:53.281Z",
       "caseId": "nour",
       "type": "buyer_step",
       "step": "present_proof",
@@ -640,19 +643,20 @@
             "name": "adult",
             "ok": true,
             "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
-            "link": "https://ccdexplorer.io/testnet/transaction/db85ad5b19d0a6263119ad69fc3c50ffbe863c94da16af3257985dcecda93ece"
+            "link": "https://ccdexplorer.io/testnet/transaction/cb884e8ba1efb84c2189b8abce62fdc8b1836b2e5bca113c6725309f7baa8b51"
           },
           {
             "name": "bonuz",
             "ok": true,
-            "detail": "SKIPPED (dev run with --skip-bonuz)"
+            "detail": "bonuz birth certificate 7W4CSYFQSH valid: @nour-ccd, parent @bonuzmarket, model Claude Opus 5.5; its wallet 0xc2e0…6155 is bound to the owner in CIS-8",
+            "link": "https://app.bonuz.market/verify/7W4CSYFQSH"
           }
         ]
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:35.609Z",
+      "at": "2026-12-08T17:07:53.288Z",
       "caseId": "nour",
       "type": "buyer_step",
       "step": "payment_requested",
@@ -666,7 +670,7 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:36.635Z",
+      "at": "2026-12-08T17:07:54.331Z",
       "caseId": "nour",
       "type": "payer_check",
       "tokenId": "1988",
@@ -676,32 +680,32 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:41.738Z",
+      "at": "2026-12-08T17:07:59.629Z",
       "caseId": "nour",
       "type": "facilitator_settled",
-      "txHash": "65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
+      "txHash": "43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
       "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
       "amount": "2000000"
     },
     {
-      "at": "2026-12-08T00:32:41.740Z",
+      "at": "2026-12-08T17:07:59.631Z",
       "caseId": "nour",
       "type": "settled",
       "tokenId": "1988",
-      "tx": "65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
-      "link": "https://ccdexplorer.io/testnet/transaction/65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
+      "tx": "43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
+      "link": "https://ccdexplorer.io/testnet/transaction/43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
       "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:41.742Z",
+      "at": "2026-12-08T17:07:59.633Z",
       "caseId": "nour",
       "type": "buyer_step",
       "step": "book_quest_slot",
       "ok": true,
       "data": {
         "result": {
-          "booking": "R971-5B64F5ED",
+          "booking": "R971-0BC2CEF3",
           "slot": {
             "id": "rooftop-night-quest-2200",
             "name": "Night quest: rooftop treasure hunt",
@@ -716,34 +720,34 @@
         "payment": {
           "success": true,
           "payer": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
-          "transaction": "65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
+          "transaction": "43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
           "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27"
         }
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:41.903Z",
+      "at": "2026-12-08T17:07:59.793Z",
       "caseId": "nour",
       "type": "tx_detail",
-      "hash": "65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
-      "link": "https://ccdexplorer.io/testnet/transaction/65e09c141a450942facc5bc91af91b1911b6e5a1c20034aba734859a56d023be",
+      "hash": "43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
+      "link": "https://ccdexplorer.io/testnet/transaction/43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83",
       "status": "finalized",
       "sender": "4HWKPcnQVhe1borJ1M6ZZaCb4dsr9ZSjV46L3HSQF7QNTCtoB3",
       "senderFee": "0",
       "sponsor": "3tQfNUA5BJeUSaX8DwbPLfWT81faXBsycyPRoxng3eTbrZ6iy1",
-      "sponsorFee": "6939815",
+      "sponsorFee": "6745045",
       "amount": "2000000",
       "to": "3nScsTrZVHSQyPugSpgiAW8G7adEy1cAjKFZuTjTnWiYKrPKHm"
     },
     {
-      "at": "2026-12-08T00:32:41.903Z",
+      "at": "2026-12-08T17:07:59.793Z",
       "caseId": "nour",
       "type": "case_end",
       "booked": true
     },
     {
-      "at": "2026-12-08T00:32:45.403Z",
+      "at": "2026-12-08T17:08:03.294Z",
       "caseId": "kai",
       "type": "case_start",
       "label": "Kai",
@@ -752,7 +756,7 @@
       "wallet": "3DVZbNRrAF6RN1pQn27RnnwBtfUhGG1Q2N8uF92EKEnnVkiLXG"
     },
     {
-      "at": "2026-12-08T00:32:48.920Z",
+      "at": "2026-12-08T17:08:06.817Z",
       "caseId": "kai",
       "type": "buyer_step",
       "step": "list_slots",
@@ -767,14 +771,14 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:48.920Z",
+      "at": "2026-12-08T17:08:06.819Z",
       "caseId": "kai",
       "type": "entry_requested",
       "tokenId": "1989",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:49.444Z",
+      "at": "2026-12-08T17:08:07.281Z",
       "caseId": "kai",
       "type": "check",
       "tokenId": "1989",
@@ -786,7 +790,7 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:49.894Z",
+      "at": "2026-12-08T17:08:07.959Z",
       "caseId": "kai",
       "type": "check",
       "tokenId": "1989",
@@ -799,22 +803,22 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:55.544Z",
+      "at": "2026-12-08T17:08:13.531Z",
       "caseId": "kai",
       "type": "proof_requested",
       "tokenId": "1989",
-      "tx": "cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0",
-      "link": "https://ccdexplorer.io/testnet/transaction/cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0",
+      "tx": "e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f",
+      "link": "https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:55.546Z",
+      "at": "2026-12-08T17:08:13.534Z",
       "caseId": "kai",
       "type": "buyer_step",
       "step": "request_entry",
       "ok": true,
       "data": {
-        "request_id": "70b7641c-677c-4e0b-b7d0-efbeb4218cf4",
+        "request_id": "b79303c2-5b17-4603-abf5-a82f34da20d7",
         "checks": [
           {
             "name": "registry",
@@ -836,11 +840,11 @@
             "given": [
               {
                 "label": "Nonce",
-                "context": "0defe0476a734801f05c8cf76226d1e262bec88ae5e822f33ef95ded5c7a4168"
+                "context": "6897244e826964b08e16cb16f810080717fbbd4e3a583bcc7c3bfbcd518e12ac"
               },
               {
                 "label": "ConnectionID",
-                "context": "bonuz-venue-9651de29-acc4-42fb-981c-6b072fcef129"
+                "context": "bonuz-venue-4c0be34a-72a3-4ec0-b772-963322f53730"
               },
               {
                 "label": "ResourceID",
@@ -874,14 +878,14 @@
               ]
             }
           ],
-          "transactionRef": "cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+          "transactionRef": "e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
         },
-        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:56.455Z",
+      "at": "2026-12-08T17:08:14.474Z",
       "caseId": "kai",
       "type": "buyer_step",
       "step": "human_proved",
@@ -889,7 +893,7 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:57.242Z",
+      "at": "2026-12-08T17:08:15.295Z",
       "caseId": "kai",
       "type": "check",
       "tokenId": "1989",
@@ -897,12 +901,12 @@
         "name": "adult",
         "ok": false,
         "detail": "18+ proof rejected: the credential was not valid (index 0)",
-        "link": "https://ccdexplorer.io/testnet/transaction/cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+        "link": "https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
       },
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:32:57.244Z",
+      "at": "2026-12-08T17:08:15.296Z",
       "caseId": "kai",
       "type": "buyer_step",
       "step": "present_proof",
@@ -925,20 +929,20 @@
             "name": "adult",
             "ok": false,
             "detail": "18+ proof rejected: the credential was not valid (index 0)",
-            "link": "https://ccdexplorer.io/testnet/transaction/cb35877a2222662ae4d19c07b60bc1d420a6b7a5ba24c6c3d2f7ef610574c4a0"
+            "link": "https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f"
           }
         ]
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:32:57.244Z",
+      "at": "2026-12-08T17:08:15.297Z",
       "caseId": "kai",
       "type": "case_end",
       "booked": false
     },
     {
-      "at": "2026-12-08T00:33:00.747Z",
+      "at": "2026-12-08T17:08:18.799Z",
       "caseId": "nour-wrong-wallet",
       "type": "case_start",
       "label": "Nour, wrong wallet",
@@ -947,7 +951,7 @@
       "wallet": "3RyeDuTfhG4pzh8Zuj4sR6dZpzStLrDaRM5yBs5odrNQymwA9k"
     },
     {
-      "at": "2026-12-08T00:33:04.266Z",
+      "at": "2026-12-08T17:08:22.320Z",
       "caseId": "nour-wrong-wallet",
       "type": "buyer_step",
       "step": "list_slots",
@@ -962,14 +966,14 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:33:04.267Z",
+      "at": "2026-12-08T17:08:22.321Z",
       "caseId": "nour-wrong-wallet",
       "type": "entry_requested",
       "tokenId": "1988",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:04.722Z",
+      "at": "2026-12-08T17:08:22.805Z",
       "caseId": "nour-wrong-wallet",
       "type": "check",
       "tokenId": "1988",
@@ -981,7 +985,7 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:05.174Z",
+      "at": "2026-12-08T17:08:23.346Z",
       "caseId": "nour-wrong-wallet",
       "type": "check",
       "tokenId": "1988",
@@ -994,22 +998,22 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:11.527Z",
+      "at": "2026-12-08T17:08:29.528Z",
       "caseId": "nour-wrong-wallet",
       "type": "proof_requested",
       "tokenId": "1988",
-      "tx": "cd1275703c5b130cc109b9b95871a724d037414a3d9305906db7feea99f93edc",
-      "link": "https://ccdexplorer.io/testnet/transaction/cd1275703c5b130cc109b9b95871a724d037414a3d9305906db7feea99f93edc",
+      "tx": "c0f6788fb06d76cae50d4522f8acceb6717ef15967281fd4330acc448b2a664b",
+      "link": "https://ccdexplorer.io/testnet/transaction/c0f6788fb06d76cae50d4522f8acceb6717ef15967281fd4330acc448b2a664b",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:11.529Z",
+      "at": "2026-12-08T17:08:29.530Z",
       "caseId": "nour-wrong-wallet",
       "type": "buyer_step",
       "step": "request_entry",
       "ok": true,
       "data": {
-        "request_id": "277b5896-bc1a-473f-a0c6-f21702902151",
+        "request_id": "4d351889-f99d-4137-8cb4-d97cf4c67e35",
         "checks": [
           {
             "name": "registry",
@@ -1031,11 +1035,11 @@
             "given": [
               {
                 "label": "Nonce",
-                "context": "77076f491e1c81c871ff2293c8a562f3dc36cd719f420423a385e9238b7e81d2"
+                "context": "02a908424f58e928840c75207a5da17b23faeb17eb64f86bca0171ea3c2904c8"
               },
               {
                 "label": "ConnectionID",
-                "context": "bonuz-venue-a557cca0-4e03-4a04-af8f-3ecd99a95096"
+                "context": "bonuz-venue-7d54f80b-54ea-490f-a588-69137ae52e31"
               },
               {
                 "label": "ResourceID",
@@ -1069,14 +1073,14 @@
               ]
             }
           ],
-          "transactionRef": "cd1275703c5b130cc109b9b95871a724d037414a3d9305906db7feea99f93edc"
+          "transactionRef": "c0f6788fb06d76cae50d4522f8acceb6717ef15967281fd4330acc448b2a664b"
         },
-        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/cd1275703c5b130cc109b9b95871a724d037414a3d9305906db7feea99f93edc"
+        "anchored_on_chain": "https://ccdexplorer.io/testnet/transaction/c0f6788fb06d76cae50d4522f8acceb6717ef15967281fd4330acc448b2a664b"
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:33:12.495Z",
+      "at": "2026-12-08T17:08:30.489Z",
       "caseId": "nour-wrong-wallet",
       "type": "buyer_step",
       "step": "human_proved",
@@ -1084,7 +1088,7 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:33:19.548Z",
+      "at": "2026-12-08T17:08:37.541Z",
       "caseId": "nour-wrong-wallet",
       "type": "check",
       "tokenId": "1988",
@@ -1092,31 +1096,32 @@
         "name": "adult",
         "ok": true,
         "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
-        "link": "https://ccdexplorer.io/testnet/transaction/be2066aae12801b2780d4c991472fc431c8fc5898a2e549e86bce24aa6d76cf0"
+        "link": "https://ccdexplorer.io/testnet/transaction/ac3f4a4bdd8c99b19407c442ab6964c2ae7123856f5ed5016b53db1961813ba9"
       },
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:19.548Z",
+      "at": "2026-12-08T17:08:38.905Z",
       "caseId": "nour-wrong-wallet",
       "type": "check",
       "tokenId": "1988",
       "check": {
         "name": "bonuz",
         "ok": true,
-        "detail": "SKIPPED (dev run with --skip-bonuz)"
+        "detail": "bonuz birth certificate 7W4CSYFQSH valid: @nour-ccd, parent @bonuzmarket, model Claude Opus 5.5; its wallet 0xc2e0…6155 is bound to the owner in CIS-8",
+        "link": "https://app.bonuz.market/verify/7W4CSYFQSH"
       },
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:19.548Z",
+      "at": "2026-12-08T17:08:38.905Z",
       "caseId": "nour-wrong-wallet",
       "type": "admitted",
       "tokenId": "1988",
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:19.549Z",
+      "at": "2026-12-08T17:08:38.906Z",
       "caseId": "nour-wrong-wallet",
       "type": "buyer_step",
       "step": "present_proof",
@@ -1141,19 +1146,20 @@
             "name": "adult",
             "ok": true,
             "detail": "owner's Concordium identity proves 18+ (zero-knowledge, nothing revealed); audit record anchored",
-            "link": "https://ccdexplorer.io/testnet/transaction/be2066aae12801b2780d4c991472fc431c8fc5898a2e549e86bce24aa6d76cf0"
+            "link": "https://ccdexplorer.io/testnet/transaction/ac3f4a4bdd8c99b19407c442ab6964c2ae7123856f5ed5016b53db1961813ba9"
           },
           {
             "name": "bonuz",
             "ok": true,
-            "detail": "SKIPPED (dev run with --skip-bonuz)"
+            "detail": "bonuz birth certificate 7W4CSYFQSH valid: @nour-ccd, parent @bonuzmarket, model Claude Opus 5.5; its wallet 0xc2e0…6155 is bound to the owner in CIS-8",
+            "link": "https://app.bonuz.market/verify/7W4CSYFQSH"
           }
         ]
       },
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:33:19.556Z",
+      "at": "2026-12-08T17:08:38.913Z",
       "caseId": "nour-wrong-wallet",
       "type": "buyer_step",
       "step": "payment_requested",
@@ -1167,7 +1173,7 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:33:20.274Z",
+      "at": "2026-12-08T17:08:39.593Z",
       "caseId": "nour-wrong-wallet",
       "type": "payer_check",
       "tokenId": "1988",
@@ -1177,7 +1183,7 @@
       "source": "venue"
     },
     {
-      "at": "2026-12-08T00:33:20.275Z",
+      "at": "2026-12-08T17:08:39.593Z",
       "caseId": "nour-wrong-wallet",
       "type": "buyer_step",
       "step": "book_quest_slot",
@@ -1210,7 +1216,7 @@
       "source": "agent"
     },
     {
-      "at": "2026-12-08T00:33:20.276Z",
+      "at": "2026-12-08T17:08:39.594Z",
       "caseId": "nour-wrong-wallet",
       "type": "case_end",
       "booked": false

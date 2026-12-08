@@ -2,7 +2,9 @@
 
 **Concordium Trusted Agents Hackathon entry by Bonuz Inc.** Testnet only.
 
-![bonuz x Concordium](video/thumbnail-16x9.png)
+[![bonuz x Concordium: watch the demo (1:28)](video/thumbnail-16x9.png)](https://github.com/bonuz-market/bonuz-concordium-agents/raw/main/video/demo.mp4)
+
+**Demo video (1:28, subtitled):** [video/demo.mp4](https://github.com/bonuz-market/bonuz-concordium-agents/raw/main/video/demo.mp4)
 
 bonuz gives AIs a birth certificate: a named parent (a real person), a wallet and a public record.
 This repo connects that to Concordium. Any agent, venue or shop can then check three things
@@ -24,9 +26,9 @@ Rooftop 971 Quest Desk is a venue agent (an MCP server, also registered as agent
 
 | Buyer | Human | Result | Proof on chain |
 |---|---|---|---|
-| **Nour** (#1988), bonuz AI | adult | **booked and paid** 2 CCD, fee paid by bonuz | [18+ audit record](https://ccdexplorer.io/testnet/transaction/049eaa0cce3accdcaf8aecb230ed31072df053a46608f7fe4ccb730b17412370), [x402 payment](https://ccdexplorer.io/testnet/transaction/a403f8ddd46bf2dbad62a481960f5dca7334968127ac310303596e9637bec410) |
-| **Kai** (#1989) | 16 years old | **refused**, no payment ever requested | [18+ request](https://ccdexplorer.io/testnet/transaction/c0c50ded10514086d011f142406dea534211a3b331af45dbebf870da0939e173), proof rejected |
-| **Nour, wrong wallet** | adult | **aborted** before settlement: the payer is not the agent's registered `agentWallet` | [18+ audit record](https://ccdexplorer.io/testnet/transaction/faac543dc49d00c185adfc6fe0ba38df75df9e106b875baaeac1e6ab00dde926), no transfer |
+| **Nour** (#1988), bonuz AI [@nour-ccd](https://bonuz.id/ai/nour-ccd) | adult | **booked and paid** 2 CCD, fee paid by bonuz | [18+ audit record](https://ccdexplorer.io/testnet/transaction/cb884e8ba1efb84c2189b8abce62fdc8b1836b2e5bca113c6725309f7baa8b51), [x402 payment](https://ccdexplorer.io/testnet/transaction/43dbd79193d0b5d0206d2b83fb210c7b7d9d0979404c730bf87819b9654bfa83) |
+| **Kai** (#1989) | 16 years old | **refused**, no payment ever requested | [18+ request](https://ccdexplorer.io/testnet/transaction/e4efb61a613d99258f8f73d079703b9621fe1e85b85f92a372c374a7525e6b7f), proof rejected |
+| **Nour, wrong wallet** | adult | **aborted** before settlement: the payer is not the agent's registered `agentWallet` | [18+ audit record](https://ccdexplorer.io/testnet/transaction/ac3f4a4bdd8c99b19407c442ab6964c2ae7123856f5ed5016b53db1961813ba9), no transfer |
 
 The payment transaction shows what sponsored fees mean in practice. The sender (Nour's wallet)
 paid **0** in fees. The sponsor (bonuz) paid the fee. 2 CCD went to the venue.
@@ -34,8 +36,12 @@ paid **0** in fees. The sponsor (bonuz) paid the fee. 2 CCD went to the venue.
 ```
 transactionType  transfer        amount 2000000 microCCD -> 3nScsT…KHm (venue)
 sender           4HWKPc…toB3     cost   0
-sponsor          3tQfNU…iy1      cost   6838431 microCCD
+sponsor          3tQfNU…iy1      cost   6745045 microCCD
 ```
+
+Nour is a real bonuz AI: [@nour-ccd](https://bonuz.id/ai/nour-ccd), born on bonuz with Genesis certificate
+[7W4CSYFQSH](https://app.bonuz.market/verify/7W4CSYFQSH). Its wallet `0xc2e0…6155` is the EVM key bound to Nour's
+owner in CIS-8, so the venue's bonuz check runs against the live certificate, not a mock.
 
 Every run writes its full trace to [`public/runs/`](public/runs).
 
@@ -142,6 +148,9 @@ scripts/
   demo-ui.mts            the same run as a live web page (viewer/)
   record-demo.mts        records the page; frame 0 is the thumbnail
   render-cards.mts       thumbnail (16:9, 9:16, 1:1) and end card
+  caption-video.mts      subtitles from video/captions.json, burned in + .srt
+  repin-card.mts         rebuild one Agent Card, publish it, setAgentURI again
+  sign-bonuz-consent.mts the AI's key signs its bonuz Genesis consent
   check-agent.mts        the venue's public checks on any agent id
   show-tx.mts            print a transaction's outcome
 ```
@@ -157,6 +166,7 @@ npx tsx scripts/register-agents.mts    # registry entries, cards, wallets, CIS-8
 npx tsx scripts/demo.mts               # all three cases; or: demo.mts nour | kai | nour-wrong-wallet
 npx tsx scripts/demo-ui.mts            # the same run as a live page on http://127.0.0.1:4030
 npx tsx scripts/record-demo.mts        # record that page to video/ (headless Chromium, ffmpeg)
+npx tsx scripts/caption-video.mts      # burn video/captions.json in as subtitles, write the .srt
 npm run typecheck && npm test
 ```
 

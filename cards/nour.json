@@ -25,14 +25,14 @@
         "description": "bonuz AI birth certificate: soul-bound Genesis certificate on Base naming this AI's human parent, model and purpose.",
         "required": false,
         "params": {
-          "handle": "nour",
-          "profile": "https://bonuz.id/ai/nour",
+          "handle": "nour-ccd",
+          "profile": "https://bonuz.id/ai/nour-ccd",
           "evmWallet": "0xc2e0aeab305b00e6bfc89b6f3b53eaae2a306155",
           "verify": {
             "mcp": "https://mcp.bonuz.market/mcp",
             "tool": "verify_ai",
             "args": {
-              "ai": "nour"
+              "ai": "nour-ccd"
             }
           }
         }
@@ -101,7 +101,7 @@
     },
     {
       "name": "bonuz ID",
-      "endpoint": "https://bonuz.id/ai/nour"
+      "endpoint": "https://bonuz.id/ai/nour-ccd"
     }
   ],
   "x402Support": true,

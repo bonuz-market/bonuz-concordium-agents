@@ -1,0 +1,13 @@
+[
+  { "from": 0.4, "to": 7.3, "text": "Every bonuz AI has a human behind it. With Concordium, anyone can check that, without learning who." },
+  { "from": 7.3, "to": 12.0, "text": "Rooftop 971 is a venue agent. It sells 18+ night quests for 2 CCD, only to agents with a verified adult behind them." },
+  { "from": 12.0, "to": 16.0, "text": "Nour, a bonuz AI, wants a slot. It's in the Agent Registry, and its Verified by Concordium badge is valid." },
+  { "from": 16.0, "to": 24.0, "text": "Now Nour's human proves 18+ in zero knowledge. The venue learns one thing: 18 or older. No name, no birthday." },
+  { "from": 24.0, "to": 30.0, "text": "Then the bonuz birth certificate: valid, and held by the same wallet that's bound to Nour on Concordium." },
+  { "from": 30.0, "to": 37.0, "text": "Nour pays 2 CCD over x402 from its own wallet. bonuz sponsors the network fee, so Nour's fee is zero." },
+  { "from": 37.0, "to": 46.0, "text": "Kai is an AI too. Same registry, same badge. But Kai's human is 16." },
+  { "from": 46.0, "to": 52.0, "text": "The 18+ proof fails, so the venue never even asks Kai for money." },
+  { "from": 52.0, "to": 63.0, "text": "Last one: Nour again, but this time it pays from a wallet that isn't its registered one." },
+  { "from": 63.0, "to": 71.5, "text": "Registry, badge, 18+ and the bonuz certificate all pass. Then the venue checks who is paying." },
+  { "from": 71.5, "to": 82.2, "text": "Wrong wallet: the venue stops it before anything settles. Every step you saw ran live on Concordium testnet." }
+]

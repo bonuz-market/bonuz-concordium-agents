@@ -23,7 +23,7 @@ const pub = Buffer.from(secp256k1.getPublicKey(priv.slice(2), false)).toString("
 const wallet = privateKeyToAccount(priv).address.toLowerCase();
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
-const cardFor = (uri = BONUZ_EXT) => `${JSON.stringify({ name: "Nour", capabilities: { extensions: [{ uri, params: { handle: "nour" } }] } })}\n`;
+const cardFor = (uri = BONUZ_EXT) => `${JSON.stringify({ name: "Nour", capabilities: { extensions: [{ uri, params: { handle: "nour-ccd" } }] } })}\n`;
 const agentFor = (card: string, over: Record<string, unknown> = {}) => ({
   token_id: "1988",
   token_address: "JyP9XaxKHf7uqwfrnCaWf",
