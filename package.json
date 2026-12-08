@@ -1,0 +1,30 @@
+{
+  "name": "bonuz-concordium-agents",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Verified human behind every bonuz AI, paying its own way: Concordium Agent Registry (CIS-8004 + ERC-8004 card), Verified by Concordium badge, x402 sponsored payments.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "^2.33.0",
+    "@x402/mcp": "^2.33.0",
+    "viem": "^2.58.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
