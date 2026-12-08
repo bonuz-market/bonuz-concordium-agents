@@ -89,7 +89,7 @@ interface VerifyAi {
   paused?: boolean;
   note?: string;
   provenance?: { parent: { handle: string | null }; model: string | null; genesis_code: string | null; verify_url: string | null };
-  certificate?: { certificate?: { holder?: { wallet?: string } } };
+  certificate?: { found?: boolean; certificate?: { code?: string; status?: string; revokedAt?: string | null; holder?: { wallet?: string } } };
 }
 
 /** Call verify_ai on the live bonuz MCP server (public read, no auth). */
@@ -157,8 +157,12 @@ export async function checkBonuz(agent: AgentRecord): Promise<Check> {
   const v = await bonuzVerifyAi(handle);
   if (!v.verified) return { name: "bonuz", ok: false, detail: `bonuz: @${handle} has no valid birth certificate (${v.note ?? "not found"})` };
   if (v.paused) return { name: "bonuz", ok: false, detail: `bonuz: @${handle} is paused by its creator or bonuz` };
+  const cert = v.certificate?.certificate;
+  if (!cert || cert.status !== "valid" || cert.revokedAt) {
+    return { name: "bonuz", ok: false, detail: `bonuz: @${handle}'s birth certificate is ${cert?.revokedAt ? "revoked" : (cert?.status ?? "missing")}` };
+  }
   // The certificate's AI wallet must be the EVM key bound to this agent's owner in CIS-8.
-  const certWallet = v.certificate?.certificate?.holder?.wallet?.toLowerCase();
+  const certWallet = cert.holder?.wallet?.toLowerCase();
   const key = agent.external_reference?.kind === "Cis8" ? agent.external_reference.key : undefined;
   if (!key) return { name: "bonuz", ok: false, detail: "the agent has no CIS-8 external reference to its EVM wallet" };
   const bound = await registry<{ owner?: unknown; status?: unknown } | null>("owner_of_key", {
