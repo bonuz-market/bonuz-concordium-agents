@@ -80,7 +80,7 @@
 <body>
 <script>
   const q = new URLSearchParams(location.search);
-  const f = q.get("f") || "16x9";
+  const f = ["16x9", "9x16", "1x1"].includes(q.get("f")) ? q.get("f") : "16x9";
   const end = q.get("end") === "1";
   const vertical = f === "9x16";
   const link = (dir) => vertical

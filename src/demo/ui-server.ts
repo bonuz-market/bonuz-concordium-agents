@@ -19,7 +19,13 @@ export function startUi(opts: { port: number; skipBonuz?: boolean; pauseMs?: num
     sent.push(e);
     for (const c of clients) c.write(`data: ${JSON.stringify(e, (_k, v) => (typeof v === "bigint" ? v.toString() : v))}\n\n`);
   };
+  const self = `127.0.0.1:${opts.port}`;
   const server = createServer(async (req, res) => {
+    // Local tool: refuse other hosts (DNS rebinding) and cross-site posts.
+    if (req.headers.host !== self || (req.headers.origin && req.headers.origin !== `http://${self}`)) {
+      res.writeHead(403).end();
+      return;
+    }
     const url = new URL(req.url ?? "/", "http://localhost");
     if (url.pathname === "/events") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive" });
